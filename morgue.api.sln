@@ -17,8 +17,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyStik.TimeTable.Contracts"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyStik.TimeTable.DataServices", "TimeTable\MyStik.TimeTable.DataServices\MyStik.TimeTable.DataServices.csproj", "{38BD20FF-9419-4A38-AB44-F13CB74BDE0E}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Test", "Test", "{E82D0CF4-A361-4455-8F3E-D75F7E42D244}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU

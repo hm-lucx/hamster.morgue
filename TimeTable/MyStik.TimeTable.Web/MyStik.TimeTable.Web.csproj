@@ -459,7 +459,6 @@
     <Compile Include="Controllers\ErrorController.cs" />
     <Compile Include="Controllers\ManageController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
-    <Compile Include="GlobalSettings.cs" />
     <Compile Include="Helpers\AjaxHelper.cs" />
     <Compile Include="Helpers\CookieHelpers.cs" />
     <Compile Include="Helpers\CultureHelper.cs" />
@@ -614,7 +613,6 @@
     <Compile Include="Services\UserInfoService.cs" />
     <Compile Include="Services\WpmService.cs" />
     <Compile Include="Startup.cs" />
-    <Compile Include="SystemConfig.cs" />
     <Compile Include="Utils\FakeView.cs" />
     <Compile Include="Utils\Helper\IconHelper.cs" />
     <Compile Include="Utils\Helper\StringHelper.cs" />

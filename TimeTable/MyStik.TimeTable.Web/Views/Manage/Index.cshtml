@@ -7,22 +7,6 @@
 
 }
 
-@*
-<ul>
-    @foreach (var auth in loginProviders)
-    {
-        <li>@auth.AuthenticationType | @auth.Caption</li>
-    }
-</ul>
-
-<ul>
-    @foreach (var login in Model.CurrentLogins)
-    {
-        <li>@login.LoginProvider</li>
-    }
-</ul>
-*@
-
 <div class="row">
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
@@ -190,20 +174,6 @@
                         </div>
                     }
                 }
-                @*
-                <div class="list-group-item">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div>HM User Account</div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="alert alert-info">
-                                <P>An dieser Stelle erscheint in Kürze die Möglichkeit den HM Account mit NINE zu verknüpfen. Damit ist es dann möglich sich auch mit dem HM Account bei NINE anzumelden.</P>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                    *@
                 @if (Model.OtherLogins.Count > 0)
                 {
                     using (Html.BeginForm("LinkLogin", "Manage"))
@@ -231,62 +201,3 @@
     </div>
 </div>
 
-@*
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-md-12">
-                <p class="text-success">@ViewBag.StatusMessage</p>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-6">
-                <div class="portlet light bordered">
-                    <div class="portlet-title">
-                        <div class="caption">
-                            <i class="fa fa-user"></i> @Resources.LocalUserAccountHeading
-                        </div>
-                        <div class="actions">
-                        </div>
-                    </div>
-                    <div class="portlet-body">
-                        <div class="list-group">
-                            @if (Model.HasPassword)
-                            {
-                                <a href="@Url.Action("ChangePassword")" class="list-group-item">
-                                    <i class="fa fa-key fa-fw"></i> @Resources.ChangePasswordButton
-                                </a>
-                                <a href="@Url.Action("ChangeEMail")" class="list-group-item">
-                                    <i class="fa fa-envelope fa-fw"></i> @Resources.ChangeEMailButton
-                                </a>
-                            }
-                            else
-                            {
-                                <a href="@Url.Action("SetPassword")" class="list-group-item">
-                                    <i class="fa fa-key fa-fw"></i> @Resources.SetPasswordButton
-                                </a>
-                            }
-                            <a href="@Url.Action("DeleteAccount", "Account")" class="list-group-item">
-                                <i class="fa fa-trash fa-fw"></i> @Resources.DeleteAccountButton
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="portlet light bordered">
-                    <div class="portlet-title">
-                        <div class="caption">
-                            <i class="fa fa-user"></i> @Resources.AvailableLoginServices
-                        </div>
-                        <div class="actions">
-                        </div>
-                    </div>
-                    <div class="portlet-body">
-                        @Model.Logins.Count [
-                        @Html.ActionLink(Resources.ManageLoginsLink, "ManageLogins") ]
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-*@
