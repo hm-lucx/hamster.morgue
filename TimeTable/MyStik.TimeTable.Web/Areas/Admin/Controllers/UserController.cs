@@ -1,5 +1,4 @@
-﻿using Hangfire;
-using Microsoft.AspNet.Identity;
+﻿using Microsoft.AspNet.Identity;
 using MyStik.TimeTable.Web.Controllers;
 using MyStik.TimeTable.Web.Jobs;
 using MyStik.TimeTable.Web.Models;
@@ -86,7 +85,7 @@ namespace MyStik.TimeTable.Web.Areas.Admin.Controllers
         {
             ConfigurationManager.AppSettings["Account:BulkDelete"] = true.ToString();
 
-            RecurringJob.AddOrUpdate<AccountJob>("Account.BulkDelete", x => x.CheckUserAccounts(), Cron.Hourly(45));
+            //RecurringJob.AddOrUpdate<AccountJob>("Account.BulkDelete", x => x.CheckUserAccounts(), Cron.Hourly(45));
 
             return RedirectToAction("Statistics");
         }
@@ -95,7 +94,7 @@ namespace MyStik.TimeTable.Web.Areas.Admin.Controllers
         {
             ConfigurationManager.AppSettings["Account:BulkDelete"] = false.ToString();
 
-            RecurringJob.RemoveIfExists("Account.BulkDelete");
+            //RecurringJob.RemoveIfExists("Account.BulkDelete");
 
             return RedirectToAction("Statistics");
         }
@@ -370,7 +369,7 @@ namespace MyStik.TimeTable.Web.Areas.Admin.Controllers
         public ActionResult CheckInactive()
         {
             // Sofort ausführen
-            BackgroundJob.Enqueue<MailService>(x => x.CheckInactive());
+            //BackgroundJob.Enqueue<MailService>(x => x.CheckInactive());
 
             return RedirectToAction("Jobs");
         }

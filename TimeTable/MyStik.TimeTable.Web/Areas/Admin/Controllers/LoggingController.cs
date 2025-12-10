@@ -5,7 +5,6 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Web.Mvc;
-using Hangfire;
 using MyStik.TimeTable.Web.Areas.Admin.Models;
 using MyStik.TimeTable.Web.Jobs;
 
@@ -111,7 +110,7 @@ namespace MyStik.TimeTable.Web.Areas.Admin.Controllers
         {
             ConfigurationManager.AppSettings["log:BulkDelete"] = true.ToString();
 
-            RecurringJob.AddOrUpdate<LoggingJob>("Logging.BulkDelete", x => x.BulkDelete(), Cron.Hourly(15));
+            //RecurringJob.AddOrUpdate<LoggingJob>("Logging.BulkDelete", x => x.BulkDelete(), Cron.Hourly(15));
 
             return RedirectToAction("Index");
         }
@@ -120,7 +119,7 @@ namespace MyStik.TimeTable.Web.Areas.Admin.Controllers
         {
             ConfigurationManager.AppSettings["log:BulkDelete"] = false.ToString();
 
-            RecurringJob.RemoveIfExists("Logging.BulkDelete");
+            //RecurringJob.RemoveIfExists("Logging.BulkDelete");
 
             return RedirectToAction("Index");
         }

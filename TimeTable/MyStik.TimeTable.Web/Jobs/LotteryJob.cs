@@ -1,5 +1,4 @@
 ﻿using System;
-using Hangfire;
 using log4net;
 using MyStik.TimeTable.Data;
 using MyStik.TimeTable.DataServices.Lottery;
@@ -78,7 +77,7 @@ namespace MyStik.TimeTable.Web.Jobs
 
         private void RemoveJob(Guid id)
         {
-            RecurringJob.RemoveIfExists(id.ToString());
+            //RecurringJob.RemoveIfExists(id.ToString());
             if (lottery != null)
             {
                 logger.InfoFormat("Job {0} for lottery {1} removed from schedule", id, lottery.Name);

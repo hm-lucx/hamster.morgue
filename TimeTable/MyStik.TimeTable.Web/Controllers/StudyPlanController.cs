@@ -1,5 +1,4 @@
-﻿using Hangfire;
-using MyStik.TimeTable.Data;
+﻿using MyStik.TimeTable.Data;
 using MyStik.TimeTable.Web.Helpers;
 using MyStik.TimeTable.Web.Jobs;
 using MyStik.TimeTable.Web.Models;

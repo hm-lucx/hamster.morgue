@@ -5,7 +5,6 @@ using System.Web.Http;
 using System.Web.Mvc;
 using System.Web.Optimization;
 using System.Web.Routing;
-using Hangfire;
 using Microsoft.Owin;
 using Microsoft.Owin.Security.OAuth;
 using MyStik.TimeTable.Data;
@@ -14,7 +13,6 @@ using MyStik.TimeTable.Web.Helpers;
 using MyStik.TimeTable.Web.Migrations;
 using MyStik.TimeTable.Web.Models;
 using Owin;
-using GlobalConfiguration = Hangfire.GlobalConfiguration;
 
 [assembly: OwinStartup(typeof(MyStik.TimeTable.Web.Startup))]
 [assembly: log4net.Config.XmlConfigurator(Watch = true)]
@@ -80,17 +78,6 @@ namespace MyStik.TimeTable.Web
                 db.Log.Add(log);
                 db.SaveChanges();
             }
-
-            // Die Datenbank muss existieren!
-            GlobalConfiguration.Configuration.UseSqlServerStorage("LogDbContext");
-
-            app.UseHangfireDashboard("/hangfire", new DashboardOptions
-            {
-                Authorization = new[] { new HangFireAuthFilter() }
-            });
-
-
-            app.UseHangfireServer();
         }
     }
 }

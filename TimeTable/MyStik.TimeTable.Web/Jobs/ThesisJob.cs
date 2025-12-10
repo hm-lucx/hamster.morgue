@@ -6,7 +6,6 @@ using System.Linq;
 using System.Net.Configuration;
 using System.Web.Hosting;
 using System.Web.Mvc;
-using Hangfire;
 using log4net;
 using MyStik.TimeTable.Data;
 using MyStik.TimeTable.Web.Models;
@@ -24,7 +23,7 @@ namespace MyStik.TimeTable.Web.Jobs
         public void InitJob()
         {
             // Morgens um 10:00
-            RecurringJob.AddOrUpdate<ThesisJob>("Thesis.CheckAutoIssue", x => x.CheckIssueDates(), "0 10 * * *");
+            // RecurringJob.AddOrUpdate<ThesisJob>("Thesis.CheckAutoIssue", x => x.CheckIssueDates(), "0 10 * * *");
 
         }
 
