@@ -12,7 +12,6 @@ using System.Net;
 using System.Text;
 using System.Windows.Forms;
 using System.Web;
-using MyStik.TimeTable.Web.Areas.Gym.Models;
 
 namespace MyStik.TimeTable.Web.Controllers
 {

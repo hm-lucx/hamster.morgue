@@ -8,7 +8,6 @@ using System.Web.Routing;
 using Hangfire;
 using Microsoft.Owin;
 using Microsoft.Owin.Security.OAuth;
-using MyStik.Gym.Data;
 using MyStik.TimeTable.Data;
 using MyStik.TimeTable.Web.Areas.Admin.Models;
 using MyStik.TimeTable.Web.Helpers;
@@ -59,7 +58,6 @@ namespace MyStik.TimeTable.Web
 
             Database.SetInitializer(new MigrateDatabaseToLatestVersion<ApplicationDbContext, Configuration>());
             Database.SetInitializer(new MigrateDatabaseToLatestVersion<TimeTableDbContext, MyStik.TimeTable.Data.Migrations.Configuration>());
-            Database.SetInitializer(new MigrateDatabaseToLatestVersion<GymDbContext, MyStik.Gym.Data.Migrations.Configuration>());
 
             log4net.Config.XmlConfigurator.Configure();
 

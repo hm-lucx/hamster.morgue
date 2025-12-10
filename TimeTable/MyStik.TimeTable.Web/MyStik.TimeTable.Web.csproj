@@ -396,7 +396,6 @@
     <Compile Include="Api\Contracts\EventContracts.cs" />
     <Compile Include="Api\Contracts\LecturerContracts.cs" />
     <Compile Include="Api\Contracts\NotificationContracts.cs" />
-    <Compile Include="Api\Contracts\QuestionContracts.cs" />
     <Compile Include="Api\Contracts\RoomContracts.cs" />
     <Compile Include="Api\Contracts\CoursesContracts.cs" />
     <Compile Include="Api\Contracts\ScimContracts.cs" />
@@ -414,9 +413,6 @@
     <Compile Include="Api\Controller\LoginController.cs" />
     <Compile Include="Api\Controller\ModulesController.cs" />
     <Compile Include="Api\Controller\PushSubscriptionController.cs" />
-    <Compile Include="Api\Controller\QuestionsController.cs" />
-    <Compile Include="Api\Controller\QuizGameController.cs" />
-    <Compile Include="Api\Controller\QuizzesController.cs" />
     <Compile Include="Api\Controller\RoomsController.cs" />
     <Compile Include="Api\Controller\ScimController.cs" />
     <Compile Include="Api\Controller\SemesterController.cs" />
@@ -428,8 +424,6 @@
     <Compile Include="Api\DTOs\BaseDto.cs" />
     <Compile Include="Api\DTOs\CalendarDateDto.cs" />
     <Compile Include="Api\DTOs\MvgDto.cs" />
-    <Compile Include="Api\DTOs\QuizDto.cs" />
-    <Compile Include="Api\DTOs\QuizGameDto.cs" />
     <Compile Include="Api\DTOs\ScheduleDto.cs" />
     <Compile Include="Api\DTOs\ZpCourseDto.cs" />
     <Compile Include="Api\DTOs\CourseDto.cs" />
@@ -455,7 +449,6 @@
     <Compile Include="Api\Services\LecturerInfoService.cs" />
     <Compile Include="Api\Services\NotificationService.cs" />
     <Compile Include="Api\Services\RoomInfoService.cs" />
-    <Compile Include="Api\Transformers\QuizTransformer.cs" />
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\HangFireAuthFilter.cs" />
@@ -487,20 +480,6 @@
     <Compile Include="Helpers\OAuthHelpers.cs" />
     <Compile Include="Jobs\AccountJob.cs" />
     <Compile Include="Jobs\LoggingJob.cs" />
-    <Compile Include="Areas\Fillter\Controllers\HomeController.cs" />
-    <Compile Include="Areas\Fillter\FillterAreaRegistration.cs" />
-    <Compile Include="Areas\Gym\Controllers\GymBaseController.cs" />
-    <Compile Include="Areas\Gym\Controllers\HomeController.cs" />
-    <Compile Include="Areas\Gym\Controllers\QuestionCatalogsController.cs" />
-    <Compile Include="Areas\Gym\Controllers\QuestionsController.cs" />
-    <Compile Include="Areas\Gym\Controllers\QuestionSetsController.cs" />
-    <Compile Include="Areas\Gym\Controllers\QuizGamesController.cs" />
-    <Compile Include="Areas\Gym\Controllers\QuizzesController.cs" />
-    <Compile Include="Areas\Gym\GymAreaRegistration.cs" />
-    <Compile Include="Areas\Gym\Models\QuestionIOModels.cs" />
-    <Compile Include="Areas\Gym\Models\QuestionViewModels.cs" />
-    <Compile Include="Areas\Gym\Models\QuizIOModels.cs" />
-    <Compile Include="Areas\Gym\Services\RoleService.cs" />
     <Compile Include="Areas\HelpPage\ApiDescriptionExtensions.cs" />
     <Compile Include="Areas\HelpPage\App_Start\HelpPageConfig.cs" />
     <Compile Include="Areas\HelpPage\Controllers\HelpController.cs" />
@@ -529,11 +508,6 @@
     <Compile Include="Areas\HelpPage\SampleGeneration\SampleDirection.cs" />
     <Compile Include="Areas\HelpPage\SampleGeneration\TextSample.cs" />
     <Compile Include="Areas\HelpPage\XmlDocumentationProvider.cs" />
-    <Compile Include="Areas\InfoScreen\Controllers\HomeController.cs" />
-    <Compile Include="Areas\InfoScreen\InfoScreenAreaRegistration.cs" />
-    <Compile Include="Areas\InfoScreen\Models\InfoscreenModels.cs" />
-    <Compile Include="Areas\Lab\Controllers\HomeController.cs" />
-    <Compile Include="Areas\Lab\LabAreaRegistration.cs" />
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\ActivityController.cs" />
     <Compile Include="Controllers\ActivityDateController.cs" />
@@ -808,7 +782,6 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Areas\HelpPage\HelpPage.css" />
-    <Content Include="Areas\InfoScreen\Views\Home\StyleSheet1.css" />
     <Content Include="Assets\areas\admin\styles.css" />
     <Content Include="Assets\areas\album\c\popup.css" />
     <Content Include="Assets\areas\album\c\style.css" />
@@ -3465,16 +3438,6 @@
     <Content Include="Content\PagedList.css" />
     <Content Include="Content\Site.css" />
     <Content Include="Assets\fillter\css\Site.css" />
-    <Content Include="Areas\InfoScreen\Views\web.config" />
-    <Content Include="Areas\InfoScreen\Views\_ViewStart.cshtml" />
-    <Content Include="Areas\InfoScreen\Views\Shared\_Layout.cshtml" />
-    <Content Include="Areas\InfoScreen\Views\Home\Index_old.cshtml" />
-    <Content Include="Areas\InfoScreen\Views\Home\_FreeRooms.cshtml" />
-    <Content Include="Areas\InfoScreen\Views\Home\_NextEvent.cshtml" />
-    <Content Include="Areas\Fillter\Views\web.config" />
-    <Content Include="Areas\Fillter\Views\_ViewStart.cshtml" />
-    <Content Include="Areas\Fillter\Views\Shared\_Layout.cshtml" />
-    <Content Include="Areas\Fillter\Views\Home\Index.cshtml" />
     <Content Include="Assets\img\social\Thumbs.db" />
     <Content Include="Assets\fillter\fonts\icomoon.eot" />
     <Content Include="Assets\fillter\fonts\icomoon.ttf" />
@@ -3483,20 +3446,8 @@
     <Content Include="Assets\fillter\fonts\MuseoSans_500.otf" />
     <Content Include="Assets\fillter\fonts\MuseoSans_700.otf" />
     <Content Include="Assets\fillter\fonts\MuseoSans_900.otf" />
-    <Content Include="Areas\InfoScreen\Views\Home\_LinksVormittag.cshtml" />
-    <Content Include="Areas\InfoScreen\Views\Home\_RechtsCarousel.cshtml" />
-    <Content Include="Areas\InfoScreen\Views\Home\Rechts_News.cshtml" />
-    <Content Include="Areas\InfoScreen\Views\Home\_LinksNachmittag.cshtml" />
-    <Content Include="Areas\InfoScreen\Views\Home\_RechtsEvents.cshtml" />
-    <Content Include="Areas\InfoScreen\Views\Home\DummyPage.cshtml" />
     <Content Include="Diagrams\ClassDiagram1.cd" />
-    <Content Include="Areas\InfoScreen\Views\Home\_RechtsCarouselAnnouncements.cshtml" />
     <Content Include="Diagrams\Linksnachmittags.cd" />
-    <Content Include="Areas\InfoScreen\Views\Home\_MVG.cshtml" />
-    <Content Include="Areas\InfoScreen\Views\Home\_CurrentCourses.cshtml" />
-    <Content Include="Areas\InfoScreen\Views\Home\_Mensa.cshtml" />
-    <Content Include="Areas\InfoScreen\Views\Home\_NextCourses.cshtml" />
-    <Content Include="Areas\InfoScreen\Views\Home\_Commercial.cshtml" />
     <Content Include="Areas\Admin\Views\web.config" />
     <Content Include="Areas\Admin\Views\_ViewStart.cshtml" />
     <Content Include="Areas\Admin\Views\Shared\_Layout.cshtml" />
@@ -3540,8 +3491,6 @@
     <Content Include="Areas\Admin\Views\Test\Index.cshtml" />
     <Content Include="Areas\Admin\Views\User\ChangeUserName.cshtml" />
     <Content Include="Areas\Admin\Views\User\Student.cshtml" />
-    <Content Include="Areas\Lab\Views\web.config" />
-    <Content Include="Areas\Lab\Views\_ViewStart.cshtml" />
     <Content Include="Assets\libs\fontawesome\webfonts\fa-brands-400.eot" />
     <Content Include="Assets\libs\fontawesome\webfonts\fa-brands-400.ttf" />
     <Content Include="Assets\libs\fontawesome\webfonts\fa-brands-400.woff" />
@@ -3556,7 +3505,6 @@
     <Content Include="Assets\libs\fontawesome\webfonts\fa-solid-900.woff2" />
     <Content Include="Assets\libs\jquery\jquery.min.map" />
     <Content Include="Assets\libs\jquery\jquery.slim.min.map" />
-    <Content Include="Areas\Lab\Views\Home\WhatsUp.cshtml" />
     <Content Include="Assets\libs\dropzone\dropzone.js.map" />
     <Content Include="Assets\areas\album\p\bildelemente.sketch" />
     <Content Include="Assets\areas\album\p\forward_back_symbole.sketch" />
@@ -3604,29 +3552,6 @@
     <Content Include="Areas\HelpPage\Views\Help\ResourceModel.cshtml" />
     <Content Include="Areas\HelpPage\Views\Help\Index.cshtml" />
     <Content Include="Areas\HelpPage\Views\Help\Api.cshtml" />
-    <Content Include="Areas\Gym\Views\web.config" />
-    <Content Include="Areas\Gym\Views\_ViewStart.cshtml" />
-    <Content Include="Areas\Gym\Views\Shared\_Layout.cshtml" />
-    <Content Include="Areas\Gym\Views\Questions\Create.cshtml" />
-    <Content Include="Areas\Gym\Views\Questions\Delete.cshtml" />
-    <Content Include="Areas\Gym\Views\Questions\Details.cshtml" />
-    <Content Include="Areas\Gym\Views\Questions\Edit.cshtml" />
-    <Content Include="Areas\Gym\Views\Questions\Index.cshtml" />
-    <Content Include="Areas\Gym\Views\Questions\Import.cshtml" />
-    <Content Include="Areas\Gym\Views\Quizzes\Create.cshtml" />
-    <Content Include="Areas\Gym\Views\Quizzes\Delete.cshtml" />
-    <Content Include="Areas\Gym\Views\Quizzes\Details.cshtml" />
-    <Content Include="Areas\Gym\Views\Quizzes\Edit.cshtml" />
-    <Content Include="Areas\Gym\Views\Quizzes\Index.cshtml" />
-    <Content Include="Areas\Gym\Views\Home\Index.cshtml" />
-    <Content Include="Areas\Gym\Views\Quizzes\Upload.cshtml" />
-    <Content Include="Areas\Gym\Views\QuestionSets\Create.cshtml" />
-    <Content Include="Areas\Gym\Views\QuestionSets\Delete.cshtml" />
-    <Content Include="Areas\Gym\Views\QuestionSets\Details.cshtml" />
-    <Content Include="Areas\Gym\Views\QuestionSets\Edit.cshtml" />
-    <Content Include="Areas\Gym\Views\QuestionSets\Index.cshtml" />
-    <Content Include="Areas\Gym\Views\QuestionSets\Import.cshtml" />
-    <Content Include="Areas\Gym\Views\QuizGames\Index.cshtml" />
     <Content Include="Assets\libs\bootstrap-icons\font\bootstrap-icons.json" />
     <Content Include="Assets\libs\bootstrap-icons\font\bootstrap-icons.scss" />
     <Content Include="Assets\libs\bootstrap-icons\font\fonts\bootstrap-icons.woff" />
@@ -3635,15 +3560,9 @@
     <Content Include="Assets\libs\bootstrap-icons\package.json" />
     <Content Include="Assets\libs\bootstrap-icons\README.md" />
     <Content Include="Areas\Admin\Views\Repair\MigrateCurricula.cshtml" />
-    <Content Include="Areas\InfoScreen\Views\Home\Index.cshtml" />
     <Content Include="Areas\Admin\Views\User\Index.cshtml" />
-    <Content Include="Areas\InfoScreen\Views\Home\Main.cshtml" />
-    <Content Include="Areas\InfoScreen\Views\Home\_Dummy.cshtml" />
     <Content Include="Areas\Admin\Views\User\Claims.cshtml" />
     <Content Include="Areas\Admin\Views\User\AllStudents.cshtml" />
-    <Content Include="Areas\InfoScreen\Views\Home\_RoomSchedule.cshtml" />
-    <Content Include="Areas\InfoScreen\Views\Home\_PublicTransport.cshtml" />
-    <Content Include="Areas\InfoScreen\Views\Home\_Ads.cshtml" />
     <Content Include="Areas\Admin\Views\User\Accounts.cshtml" />
     <Content Include="Areas\Admin\Views\User\_AccountList.cshtml" />
     <Content Include="Areas\Admin\Views\User\_AccountListEntry.cshtml" />
@@ -4423,8 +4342,6 @@
     <Content Include="Views\ThesisAdmin\RequestIncomplete.cshtml" />
     <Content Include="Views\Mail\ThesisDeliveredEMail.html.cshtml" />
     <Content Include="Views\Mail\GenericMessageMail.html.cshtml" />
-    <Content Include="Areas\Lab\Views\Shared\_Layout.cshtml" />
-    <Content Include="Areas\Lab\Views\Home\MyDay.cshtml" />
     <Content Include="Views\ThesisAdmin\Graduates.cshtml" />
     <Content Include="Views\Mail\ThesisDeliveryStornoEMail.html.cshtml" />
     <Content Include="Views\Mail\ThesisMarkedEMail.html.cshtml" />
@@ -4867,11 +4784,6 @@
     <Folder Include="Areas\Admin\Services\" />
     <Folder Include="Areas\Admin\Views\Curriculum\" />
     <Folder Include="Areas\Admin\Views\Notification\" />
-    <Folder Include="Areas\Fillter\Models\" />
-    <Folder Include="Areas\Gym\Data\" />
-    <Folder Include="Areas\Gym\Views\GymBase\" />
-    <Folder Include="Areas\Gym\Views\QuestionCatalogs\" />
-    <Folder Include="Areas\Lab\Models\" />
     <Folder Include="Content\pages\" />
     <Folder Include="NavigationRoutes\" />
     <Folder Include="Utils\Filter\" />
@@ -4888,10 +4800,6 @@
     <None Include="Project_Readme.html" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\Gym\MyStik.Gym.Data\MyStik.Gym.Data.csproj">
-      <Project>{f4913b5e-d8bb-4210-9023-565f7cfd6bcb}</Project>
-      <Name>MyStik.Gym.Data</Name>
-    </ProjectReference>
     <ProjectReference Include="..\MyStik.TimeTable.Contracts\MyStik.TimeTable.Contracts.csproj">
       <Project>{11cb6560-b6fc-481a-bdac-70326d835e64}</Project>
       <Name>MyStik.TimeTable.Contracts</Name>

@@ -6,9 +6,9 @@ using System.Reflection;
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("AccelerateX")]
-[assembly: AssemblyProduct("NINE")]
+[assembly: AssemblyProduct("morgue")]
 [assembly: AssemblyCopyright("Copyright © 2014-2025")]
-[assembly: AssemblyTrademark("ax.nine")]
+[assembly: AssemblyTrademark("hmster")]
 [assembly: AssemblyCulture("")]
 
 // Version information for an assembly consists of the following four values:
@@ -20,6 +20,6 @@ using System.Reflection;
 //
 // You can specify all the values or you can default the Revision and Build Numbers
 // by using the '*' as shown below:0
-[assembly: AssemblyVersion("0.22.5.0")]
-[assembly: AssemblyFileVersion("0.22.5.0")]
-[assembly: AssemblyInformationalVersion("0.22.5")]
+[assembly: AssemblyVersion("0.1.0.0")]
+[assembly: AssemblyFileVersion("0.1.0.0")]
+[assembly: AssemblyInformationalVersion("0.1.0")]
