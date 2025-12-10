@@ -369,6 +369,7 @@ namespace MyStik.TimeTable.Web.Controllers
                 Token = "",
             };
 
+            /*
             try
             {
                 new MailController().ChangeEMail(mailModel).Deliver();
@@ -382,7 +383,7 @@ namespace MyStik.TimeTable.Web.Controllers
 
                 return View(model);
             }
-
+            */
 
             return RedirectToAction("Index");
         }

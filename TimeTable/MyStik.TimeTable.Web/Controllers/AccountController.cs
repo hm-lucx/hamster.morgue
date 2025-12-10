@@ -268,7 +268,7 @@ namespace MyStik.TimeTable.Web.Controllers
 
                     try
                     {
-                        new MailController().VerfiyEMail(mailModel).Deliver();
+                        //new MailController().VerfiyEMail(mailModel).Deliver();
 
                         var modelSuccess = new RegisterSuccessViewModel
                         {
@@ -459,7 +459,7 @@ namespace MyStik.TimeTable.Web.Controllers
                     Token = code
                 };
 
-                new MailController().VerfiyEMail(mailModel).Deliver();
+                //new MailController().VerfiyEMail(mailModel).Deliver();
 
                 return RedirectToAction("RegisterSuccess", model);
             }
@@ -525,7 +525,7 @@ namespace MyStik.TimeTable.Web.Controllers
                     Token = code,
                 };
 
-                new MailController().ForgotPasswordMail(mailModel).Deliver();
+                //new MailController().ForgotPasswordMail(mailModel).Deliver();
                 
                 return RedirectToAction("ForgotPasswordConfirmation", "Account");
             }
@@ -630,7 +630,7 @@ namespace MyStik.TimeTable.Web.Controllers
 
                 // Mail senden
                 var mailModel = new DeleteUserMailModel { User = user };
-                new MailController().DeleteUserMail(mailModel).Deliver();
+                //new MailController().DeleteUserMail(mailModel).Deliver();
 
                 logger.InfoFormat("User Accout deleted: {0}", user.Email);
 
