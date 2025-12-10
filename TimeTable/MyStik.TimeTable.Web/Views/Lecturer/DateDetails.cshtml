@@ -1,0 +1,302 @@
+﻿@using System.Web.Mvc.Html
+@using MyStik.TimeTable.Web.Helpers
+@using MyStik.TimeTable.Web.Services
+@model MyStik.TimeTable.Web.Models.OfficeHourDateViewModel
+
+@{
+    ViewBag.Title = "Sprechstundentermin";
+    var userService = new UserInfoService();
+
+    Model.EndOfSubscriptionPeriod = DateTime.MaxValue;
+    if (Model.Date.Occurrence.UntilIsRestricted && Model.Date.Occurrence.UntilTimeSpan.HasValue)
+    {
+        Model.EndOfSubscriptionPeriod =
+            Model.Date.Begin.AddHours(-Model.Date.Occurrence.UntilTimeSpan.Value.Hours)
+                .AddMinutes(-Model.Date.Occurrence.UntilTimeSpan.Value.Minutes);
+    }
+
+}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+        <div class="card-header">
+            <h4 class="card-title">Sprechstundentermin @Html.TimeSpanWithDate(Model.Date)</h4>
+            @if (Model.EndOfSubscriptionPeriod == DateTime.MaxValue)
+            {
+                <h5 class="card-subtitle">Kurzfristige Eintragung bis Beginn des Termins möglich</h5>
+            }
+            else
+            {
+                <h5 class="card-subtitle">Eintragung möglich bis @Model.EndOfSubscriptionPeriod</h5>
+            }
+        </div>
+
+            <div class="list-group">
+                <div class="list-group-item">
+                    <a href="@Url.Action("OfficeHour", "Lecturer", new {id = Model.OfficeHour.Id})"
+                       class="btn btn-outline-primary">
+                        <i class="bi bi-chevron-left"></i>zurück
+                    </a>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-8">
+                        @if (!string.IsNullOrEmpty(Model.Date.Title))
+                        {
+                            <div class="alert alert-info">
+                                <strong><i class="fa fa-info-circle"></i> Infotext</strong>: @Model.Date.Title
+                            </div>
+                        }
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h4>
+                                    Eintragungen
+                                    @if (Model.Date.Occurrence.IsCanceled)
+                                    {
+                                        <span class="text-danger">Termin ist ABGESAGT</span>
+                                    }
+                                </h4>
+                            </div>
+                            <div class="panel-body">
+                                @if (Model.Date.Slots.Any())
+                                {
+                                    <table class="table table-sm">
+                                        <thead>
+                                            <tr>
+                                                <th>Zeitraum</th>
+                                                <th>Name</th>
+                                                <th>Eingetragen am</th>
+                                                <th>Anliegen</th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var slot in Model.Date.Slots)
+                                            {
+                                                if (slot.Occurrence.Subscriptions.Any())
+                                                {
+                                                    var sub = slot.Occurrence.Subscriptions.FirstOrDefault();
+                                                    var name = userService.GetUserName(sub.UserId);
+                                                    <tr id="@slot.Id">
+                                                        <td>@Html.TimeSpan(slot)</td>
+                                                        <td>
+                                                            <a href="@Url.Action("Details", "Students", new {id = sub.UserId})">@name</a>
+                                                        </td>
+                                                        <td>@sub.TimeStamp</td>
+                                                        <td>@sub.SubscriberRemark</td>
+                                                        <td>
+                                                            <a href="@Url.Action("RemoveSubscription", "OfficeHour", new {id = slot.Occurrence.Id, userId = sub.UserId})" class="btn btn-outline-danger"><i class="bi bi-trash"></i> austragen</a>
+
+
+                                                            @*
+                                                    @Ajax.ActionButton("fa-eraser pull-left text-danger", "Austragen", "RemoveSubscription", "OfficeHour",
+                                                        new {id = slot.Occurrence.Id, userId = sub.UserId},
+                                                        new AjaxOptions()
+                                                        {
+                                                            HttpMethod = "Post",
+                                                            InsertionMode = InsertionMode.Replace,
+                                                            UpdateTargetId = slot.Id.ToString(),
+                                                        },
+                                                        new {@class = "btn btn-default btn-xs"})
+                                                            *@
+                                                        </td>
+                                                    </tr>
+                                                }
+                                                else
+                                                {
+                                                    if (slot.Occurrence.IsAvailable)
+                                                    {
+                                                        <tr id="@slot.Id">
+                                                            <td>@Html.TimeSpan(slot)</td>
+                                                            <td></td>
+                                                            <td></td>
+                                                            <td></td>
+                                                            <td>@Html.Partial("_LockedSlot", slot)</td>
+                                                        </tr>
+                                                    }
+                                                    else
+                                                    {
+                                                        <tr id="@slot.Id">
+                                                            <td>@Html.TimeSpan(slot)</td>
+                                                            <td></td>
+                                                            <td></td>
+                                                            <td></td>
+                                                            <td>@Html.Partial("_LockedSlot", slot)</td>
+                                                        </tr>
+                                                    }
+                                                }
+                                            }
+                                        </tbody>
+                                    </table>
+
+                                }
+                                else
+                                {
+                                    <table class="table table-sm">
+                                        <thead>
+                                            <tr>
+                                                <th>Name</th>
+                                                <th>Eingetragen am</th>
+                                                <th>Nachricht / Anliegen</th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var subscription in Model.Date.Occurrence.Subscriptions)
+                                            {
+                                                var name = userService.GetUserName(subscription.UserId);
+                                                <tr id="@subscription.Id">
+                                                    <td>
+                                                        <a href="@Url.Action("CoursePlan", "Students", new {id = subscription.UserId})">@name</a>
+                                                    </td>
+                                                    <td>@subscription.TimeStamp</td>
+                                                    <td>@subscription.SubscriberRemark</td>
+                                                    <td>
+                                                        <a href="@Url.Action("RemoveSubscription", "OfficeHour", new {id = Model.Date.Occurrence.Id, userId = subscription.UserId})" class="btn btn-outline-danger"><i class="bi bi-trash"></i> austragen</a>
+
+                                                        @*
+
+                                                @Ajax.ActionButton("fa-eraser pull-left text-danger", "Austragen", "RemoveSubscription", "OfficeHour",
+                                                    new {id = Model.Date.Occurrence.Id, userId = subscription.UserId},
+                                                    new AjaxOptions()
+                                                    {
+                                                        HttpMethod = "Post",
+                                                        InsertionMode = InsertionMode.Replace,
+                                                        UpdateTargetId = subscription.Id.ToString(),
+                                                    },
+                                                    new {@class = "btn btn-default btn-xs"})
+                                                        *@
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h4>Verwaltung</h4>
+                            </div>
+                            <div class="list-group">
+                                @if (Model.Date.Begin >= DateTime.Now)
+                                {
+                                    if (!Model.Subscriptions.Any())
+                                    {
+                                        <a href="@Url.Action("DeleteDate", "OfficeHour", new {id = Model.Date.Occurrence.Id})" class="list-group-item list-group-item-danger">
+                                            <i class="fa fa-trash-o"></i> löschen
+                                        </a>
+                                    }
+                                    if (Model.Date.Occurrence.IsCanceled)
+                                    {
+                                        <a href="@Url.Action("ReactivateDate", "OfficeHour", new {id = Model.Date.Occurrence.Id})" class="list-group-item">
+                                            <i class="fa fa-recycle"></i> reaktivieren
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <a href="@Url.Action("CancelDate", "OfficeHour", new {id = Model.Date.Occurrence.Id})" class="list-group-item list-group-item-danger">
+                                            <i class="fa fa-times"></i> absagen
+                                        </a>
+                                    }
+                                    <a href="@Url.Action("EditDate", "Lecturer", new {id = Model.Date.Id})" class="list-group-item">
+                                        <i class="fa fa-info-circle"></i> Infotext ändern
+                                    </a>
+                                    <a href="@Url.Action("MoveDate", "OfficeHour", new {id = Model.Date.Occurrence.Id})" class="list-group-item">
+                                        <i class="fa fa-calendar"></i> verschieben
+                                    </a>
+                                }
+                                <a href="@Url.Action("SubscriptionDateList", "OfficeHour", new {id = Model.Date.Id})" class="list-group-item">
+                                    <i class="fa fa-list"></i> Teilnehmerliste
+                                </a>
+                                <a href="@Url.Action("CustomOccurrenceMail", "Mailing", new {id = Model.Date.Occurrence.Id})" class="list-group-item">
+                                    <i class="fa fa-envelope"></i> E-Mail senden
+                                </a>
+                                <a href="@Url.Action("OfficeHourDate", "Print", new {id = Model.Date.Occurrence.Id})"
+                                   onclick="window.open(this.href, 'mywin', 'left=20,top=20,width=500,height=500,toolbar=0,resizable=1');return false;"
+                                   class="list-group-item"><i class="fa fa-print"></i>drucken</a>
+                                <div class="list-group-item">
+                                    <p>Virtueller Termin</p>
+                                    @if (Model.Date.VirtualRooms.Any())
+                                    {
+                                        <div>
+                                            @Html.RoomList(Model.Date.VirtualRooms, true, false)
+                                        </div>
+                                        <hr/>
+                                    }
+                                    @if (ViewBag.VirtualRooms != null)
+                                    {
+                                        <div>Auswahl virtueller Räume für diesen Termin</div>
+                                        foreach (var vRoom in ViewBag.VirtualRooms)
+                                        {
+                                            <div class="btn-group">
+                                                <a href="@Url.Action("AddVirtualRoom", new { dateId = Model.Date.Id, roomId = vRoom.Id })" class="btn btn-outline-primary">"@vRoom.Name" verwenden</a>
+                                                <a href="@Url.Action("RemoveVirtualRoom", new { dateId = Model.Date.Id, roomId = vRoom.Id })" class="btn btn-outline-danger">"@vRoom.Name" entfernen</a>
+                                            </div>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <div>Keine <a href="@Url.Action("Index", "VirtualRoom")">virtuellen Räume</a> vorhanden.</div>
+                                    }
+                                </div>
+                                <div class="list-group-item">
+                                    <p>Präsenztermin</p>
+                                    <div>
+                                        @Html.RoomList(Model.Date.Rooms, true, false)
+                                    </div>
+                                    <div class="alert alert-danger">
+                                        <strong>Hinweis | Achtung | Vorsicht</strong>
+                                        <p>Bitte hier die korrekte Raumnummer (siehe Türschild) des Raums angeben, in dem die Sprechstunde stattfinden soll. Auf Groß-/Kleinschreibung und Leerzeichen achten.</p>
+                                        <p>Im Zuge dieser Aktion werden jetzt auch die Daten zu den Büros erfasst, d.h. es können hier auch Büros angegeben werden.</p>
+                                    </div>
+                                    <form action="@Url.Action("AddRoom")" method="post">
+                                        <input name="dateId" value="@Model.Date.Id" hidden=""/>
+                                        <input name="roomNumber" class="form-control"/>
+                                        <button class="btn btn-outline-primary" type="submit">Speichern</button>
+                                        <a href="@Url.Action("RemoveRooms", new {dateId = Model.Date.Id})" class="btn btn-outline-danger">Räume entfernen</a>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+@section Scripts {
+
+    <script>
+        function deleteRow(id, userId, rowId) {
+            $.ajax(
+                {
+                    type: "POST",
+                    url: '@Url.Action("RemoveSubscription", "OfficeHour")',
+                    data: {
+                        id: id,
+                        userId: userId
+                    },
+                    success: function(data, success, xhr) {
+                        $("#" + rowId).remove();
+                    }
+                });
+
+
+        }
+
+    </script>
+}

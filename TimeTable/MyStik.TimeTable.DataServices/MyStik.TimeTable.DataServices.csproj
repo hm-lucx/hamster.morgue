@@ -1,0 +1,189 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\..\packages\EntityFramework.6.5.1\build\EntityFramework.props" Condition="Exists('..\..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{38BD20FF-9419-4A38-AB44-F13CB74BDE0E}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>MyStik.TimeTable.DataServices</RootNamespace>
+    <AssemblyName>MyStik.TimeTable.DataServices</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'SystemTest|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\SystemTest\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Lab|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Lab\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Deploy|AnyCPU'">
+    <OutputPath>bin\Deploy\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net, Version=3.0.2.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\log4net.3.0.2\lib\net462\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Web" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BaseImportContext.cs" />
+    <Compile Include="Booking\BookingService.cs" />
+    <Compile Include="Booking\BookingState.cs" />
+    <Compile Include="Booking\Data\Booking.cs" />
+    <Compile Include="Booking\Data\BookingList.cs" />
+    <Compile Include="Booking\Data\BookingTicket.cs" />
+    <Compile Include="Booking\QuotaService.cs" />
+    <Compile Include="CascadingDeleteService.cs" />
+    <Compile Include="IO\Cie\Data\CieCourse.cs" />
+    <Compile Include="IO\Cie\Data\CieModel.cs" />
+    <Compile Include="IO\Cie\FileReader.cs" />
+    <Compile Include="IO\Cie\ImportContext.cs" />
+    <Compile Include="IO\Cie\SemesterImport.cs" />
+    <Compile Include="IO\Csv\Data\SimpleCourse.cs" />
+    <Compile Include="IO\Csv\FileReader.cs" />
+    <Compile Include="IO\Csv\ImportContext.cs" />
+    <Compile Include="IO\Csv\SemesterImport.cs" />
+    <Compile Include="IO\GpUntis\Data\RaumBlockade.cs" />
+    <Compile Include="IO\GpUntis\Data\Restriktion.cs" />
+    <Compile Include="IO\MemberUpdateService.cs" />
+    <Compile Include="Lottery\Data\DrawingGame.cs" />
+    <Compile Include="Lottery\Data\DrawingLot.cs" />
+    <Compile Include="Lottery\Data\DrawingLotPot.cs" />
+    <Compile Include="Lottery\Data\DrawingMessage.cs" />
+    <Compile Include="Lottery\Data\DrawingSeat.cs" />
+    <Compile Include="Lottery\DrawingByMaxWinners.cs" />
+    <Compile Include="Lottery\DrawingByPriority.cs" />
+    <Compile Include="Lottery\DrawingService.cs" />
+    <Compile Include="EventDateSubscriptionTicket.cs" />
+    <Compile Include="EventSubscriptionTicket.cs" />
+    <Compile Include="IO\GpUntis\Data\Dozent.cs" />
+    <Compile Include="IO\GpUntis\Data\Fach.cs" />
+    <Compile Include="IO\GpUntis\Data\Gruppe.cs" />
+    <Compile Include="IO\GpUntis\Data\ImportBase.cs" />
+    <Compile Include="IO\GpUntis\ImportContext.cs" />
+    <Compile Include="IO\GpUntis\Data\Kurs.cs" />
+    <Compile Include="IO\GpUntis\Data\Raum.cs" />
+    <Compile Include="IO\GpUntis\Data\Termin.cs" />
+    <Compile Include="IO\GpUntis\Data\Unterricht.cs" />
+    <Compile Include="IO\GpUntis\Data\Zuordnung.cs" />
+    <Compile Include="IO\GpUntis\FileReader.cs" />
+    <Compile Include="IO\GpUntis\ImportOptions.cs" />
+    <Compile Include="IO\GpUntis\SemesterImport.cs" />
+    <Compile Include="InfrastructureData.cs" />
+    <Compile Include="InfrastructureDataService.cs" />
+    <Compile Include="IO\Json\Data\DateLecturer.cs" />
+    <Compile Include="IO\Json\Data\DateRoom.cs" />
+    <Compile Include="IO\Json\Data\CourseLottery.cs" />
+    <Compile Include="IO\Json\Data\CourseLotteryLot.cs" />
+    <Compile Include="IO\Json\Data\ScheduleCourse.cs" />
+    <Compile Include="IO\Json\Data\ScheduleDate.cs" />
+    <Compile Include="IO\Json\Data\ScheduleGroup.cs" />
+    <Compile Include="IO\Json\Data\ScheduleModel.cs" />
+    <Compile Include="IO\Json\FileReader.cs" />
+    <Compile Include="IO\Json\ImportContext.cs" />
+    <Compile Include="IO\Json\SemesterImport.cs" />
+    <Compile Include="Lottery\IDrawingAlgorithm.cs" />
+    <Compile Include="NewsletterSubscriptionTicket.cs" />
+    <Compile Include="ListExtensions.cs" />
+    <Compile Include="OrganizerService.cs" />
+    <Compile Include="RoomService.cs" />
+    <Compile Include="SemesterService.cs" />
+    <Compile Include="CourseSubscriptionTicket.cs" />
+    <Compile Include="TimeTableInfoService.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="$(SolutionDir)\SolutionInfo.cs" Condition="Exists('$(SolutionDir)\SolutionInfo.cs')">
+      <link>Properties\SolutionInfo.cs</link>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MyStik.TimeTable.Contracts\MyStik.TimeTable.Contracts.csproj">
+      <Project>{11cb6560-b6fc-481a-bdac-70326d835e64}</Project>
+      <Name>MyStik.TimeTable.Contracts</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MyStik.TimeTable.Data\MyStik.TimeTable.Data.csproj">
+      <Project>{2c1bdfec-d9e1-492e-b4dc-1fcd0ef25567}</Project>
+      <Name>MyStik.TimeTable.Data</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\..\packages\EntityFramework.6.5.1\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\..\packages\EntityFramework.6.5.1\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\..\packages\EntityFramework.6.5.1\build\EntityFramework.targets" Condition="Exists('..\..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,35 @@
+﻿@using MyStik.TimeTable.Web.Helpers
+@model ICollection<MyStik.TimeTable.Web.Models.CourseSummaryModel>
+
+@if (Model.Any())
+{
+    <div class="list-group">
+        @foreach (var summary in Model)
+        {
+            <a class="list-group-item list-group-item-action" href="@Url.Action("Details", "Course", new { id = summary.Course.Id })">
+                <div class="card-title">
+                    @summary.Course.Name (@summary.Course.ShortName)
+                    @if (summary.Course.LabelSet != null)
+                    {
+                        foreach (var label in summary.Course.LabelSet.ItemLabels)
+                        {
+                            <span class="badge bg-secondary">@label.Name</span>
+                        }
+                    }
+                </div>
+                <div class="card-text">@Html.DateList(summary.Dates)</div>
+                <div class="card-text">@Html.LecturerList(summary.Lecturers, showLinks: false)</div>
+            </a>
+        }
+    </div>
+}
+else
+{
+    <div class="list-group">
+        <div class="list-group-item">
+            <div class="alert alert-danger">
+                <h5><i class="bi bi-exclamation-circle"></i> Keine Lehrveranstaltungen vorhanden</h5>
+            </div>
+        </div>
+    </div>
+}

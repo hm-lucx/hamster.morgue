@@ -1,0 +1,1073 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\..\packages\EntityFramework.6.5.1\build\EntityFramework.props" Condition="Exists('..\..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{2C1BDFEC-D9E1-492E-B4DC-1FCD0EF25567}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>MyStik.TimeTable.Data</RootNamespace>
+    <AssemblyName>MyStik.TimeTable.Data</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+    <TargetFrameworkProfile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'SystemTest|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\SystemTest\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Lab|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Lab\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Deploy|AnyCPU'">
+    <OutputPath>bin\Deploy\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Bcl.AsyncInterfaces.8.0.0\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.HashCode, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Bcl.HashCode.1.1.1\lib\net461\Microsoft.Bcl.HashCode.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=8.0.0.2, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Extensions.DependencyInjection.Abstractions.8.0.2\lib\net462\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions, Version=8.0.0.2, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Extensions.Logging.Abstractions.8.0.2\lib\net462\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Npgsql, Version=8.0.5.0, Culture=neutral, PublicKeyToken=5d8b90d52f46fda7, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Npgsql.8.0.5\lib\netstandard2.0\Npgsql.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Collections.Immutable, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Collections.Immutable.8.0.0\lib\net462\System.Collections.Immutable.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=8.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Diagnostics.DiagnosticSource.8.0.1\lib\net462\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Encodings.Web, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Text.Encodings.Web.8.0.0\lib\net462\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=8.0.0.5, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Text.Json.8.0.5\lib\net462\System.Text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Channels, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Threading.Channels.8.0.0\lib\net462\System.Threading.Channels.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.ValueTuple.4.5.0\lib\net461\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Activity.cs" />
+    <Compile Include="ActivityDateChange.cs" />
+    <Compile Include="ActivityOrganiser.cs" />
+    <Compile Include="ActivityOwner.cs" />
+    <Compile Include="Advertisement.cs" />
+    <Compile Include="AdvertisementInfo.cs" />
+    <Compile Include="AdvertisementRole.cs" />
+    <Compile Include="Advisor.cs" />
+    <Compile Include="Alumnus.cs" />
+    <Compile Include="Assesment.cs" />
+    <Compile Include="Autonomy.cs" />
+    <Compile Include="Availability.cs" />
+    <Compile Include="BinaryStorage.cs" />
+    <Compile Include="BookingConfirmation.cs" />
+    <Compile Include="Building.cs" />
+    <Compile Include="Candidature.cs" />
+    <Compile Include="CapacityGroup.cs" />
+    <Compile Include="ChangeLog.cs" />
+    <Compile Include="Committee.cs" />
+    <Compile Include="Contact.cs" />
+    <Compile Include="ContentChannel.cs" />
+    <Compile Include="CorporateContact.cs" />
+    <Compile Include="CurriculumChapter.cs" />
+    <Compile Include="CurriculumSection.cs" />
+    <Compile Include="CurriculumTopic.cs" />
+    <Compile Include="Degree.cs" />
+    <Compile Include="Department.cs" />
+    <Compile Include="Exam.cs" />
+    <Compile Include="ExaminationAid.cs" />
+    <Compile Include="ExaminationForm.cs" />
+    <Compile Include="ExaminationUnit.cs" />
+    <Compile Include="Examiner.cs" />
+    <Compile Include="ExamPaper.cs" />
+    <Compile Include="Internship.cs" />
+    <Compile Include="ItemLabel.cs" />
+    <Compile Include="Level.cs" />
+    <Compile Include="Course.cs" />
+    <Compile Include="CoursePlan.cs" />
+    <Compile Include="CurriculumCriteria.cs" />
+    <Compile Include="CurriculumGroup.cs" />
+    <Compile Include="CurriculumModule.cs" />
+    <Compile Include="Event.cs" />
+    <Compile Include="GroupAlias.cs" />
+    <Compile Include="InfoAnnouncement.cs" />
+    <Compile Include="Infoscreen.cs" />
+    <Compile Include="InfoText.cs" />
+    <Compile Include="Initializers\InitDevDatabase.cs" />
+    <Compile Include="Initializers\InitNewDatabase.cs" />
+    <Compile Include="Institution.cs" />
+    <Compile Include="Lottery.cs" />
+    <Compile Include="LotteryBet.cs" />
+    <Compile Include="LotteryBudget.cs" />
+    <Compile Include="LotteryBundle.cs" />
+    <Compile Include="LotteryDrawing.cs" />
+    <Compile Include="LotteryGame.cs" />
+    <Compile Include="Meeting.cs" />
+    <Compile Include="MemberExport.cs" />
+    <Compile Include="MemberResponsibility.cs" />
+    <Compile Include="MemberSkill.cs" />
+    <Compile Include="Migrations\201411090617524_SeemsterGroup.cs" />
+    <Compile Include="Migrations\201411090617524_SeemsterGroup.Designer.cs">
+      <DependentUpon>201411090617524_SeemsterGroup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201411210710165_InfoscreenPublishing.cs" />
+    <Compile Include="Migrations\201411210710165_InfoscreenPublishing.Designer.cs">
+      <DependentUpon>201411210710165_InfoscreenPublishing.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501101644232_OccurrenceGroup.cs" />
+    <Compile Include="Migrations\201501101644232_OccurrenceGroup.Designer.cs">
+      <DependentUpon>201501101644232_OccurrenceGroup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501190915588_Faculty.cs" />
+    <Compile Include="Migrations\201501190915588_Faculty.Designer.cs">
+      <DependentUpon>201501190915588_Faculty.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501201728278_Occurrence.cs" />
+    <Compile Include="Migrations\201501201728278_Occurrence.Designer.cs">
+      <DependentUpon>201501201728278_Occurrence.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501250940554_GroupTemplates.cs" />
+    <Compile Include="Migrations\201501250940554_GroupTemplates.Designer.cs">
+      <DependentUpon>201501250940554_GroupTemplates.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201502010654193_OccSemGroups.cs" />
+    <Compile Include="Migrations\201502010654193_OccSemGroups.Designer.cs">
+      <DependentUpon>201502010654193_OccSemGroups.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503211534117_RoomReservations.cs" />
+    <Compile Include="Migrations\201503211534117_RoomReservations.Designer.cs">
+      <DependentUpon>201503211534117_RoomReservations.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201510190548052_Alumnae.cs" />
+    <Compile Include="Migrations\201510190548052_Alumnae.Designer.cs">
+      <DependentUpon>201510190548052_Alumnae.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201510251754102_ChangeLogs.cs" />
+    <Compile Include="Migrations\201510251754102_ChangeLogs.Designer.cs">
+      <DependentUpon>201510251754102_ChangeLogs.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511171821530_Notifications.cs" />
+    <Compile Include="Migrations\201511171821530_Notifications.Designer.cs">
+      <DependentUpon>201511171821530_Notifications.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201512301403257_Curriculum.cs" />
+    <Compile Include="Migrations\201512301403257_Curriculum.Designer.cs">
+      <DependentUpon>201512301403257_Curriculum.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201602100849187_Lottery.cs" />
+    <Compile Include="Migrations\201602100849187_Lottery.Designer.cs">
+      <DependentUpon>201602100849187_Lottery.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201603170611396_Studienverlauf.cs" />
+    <Compile Include="Migrations\201603170611396_Studienverlauf.Designer.cs">
+      <DependentUpon>201603170611396_Studienverlauf.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201607130719061_MemberRights.cs" />
+    <Compile Include="Migrations\201607130719061_MemberRights.Designer.cs">
+      <DependentUpon>201607130719061_MemberRights.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201608010616597_SemesterDate.cs" />
+    <Compile Include="Migrations\201608010616597_SemesterDate.Designer.cs">
+      <DependentUpon>201608010616597_SemesterDate.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201612281759155_R2016_3.cs" />
+    <Compile Include="Migrations\201612281759155_R2016_3.Designer.cs">
+      <DependentUpon>201612281759155_R2016_3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201702030859143_SemesterGroup.cs" />
+    <Compile Include="Migrations\201702030859143_SemesterGroup.Designer.cs">
+      <DependentUpon>201702030859143_SemesterGroup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201703130951483_Accredititation.cs" />
+    <Compile Include="Migrations\201703130951483_Accredititation.Designer.cs">
+      <DependentUpon>201703130951483_Accredititation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201704261605382_CourseLink.cs" />
+    <Compile Include="Migrations\201704261605382_CourseLink.Designer.cs">
+      <DependentUpon>201704261605382_CourseLink.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201705050822189_ThesisMarketplace.cs" />
+    <Compile Include="Migrations\201705050822189_ThesisMarketplace.Designer.cs">
+      <DependentUpon>201705050822189_ThesisMarketplace.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201707010833049_ChapterTopics.cs" />
+    <Compile Include="Migrations\201707010833049_ChapterTopics.Designer.cs">
+      <DependentUpon>201707010833049_ChapterTopics.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201707021018113_LotteryV2.cs" />
+    <Compile Include="Migrations\201707021018113_LotteryV2.Designer.cs">
+      <DependentUpon>201707021018113_LotteryV2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201707071340514_OrganiserVisible.cs" />
+    <Compile Include="Migrations\201707071340514_OrganiserVisible.Designer.cs">
+      <DependentUpon>201707071340514_OrganiserVisible.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201707131013101_LotteryDrawingReports.cs" />
+    <Compile Include="Migrations\201707131013101_LotteryDrawingReports.Designer.cs">
+      <DependentUpon>201707131013101_LotteryDrawingReports.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201707131119522_LotteryDrawingReports2.cs" />
+    <Compile Include="Migrations\201707131119522_LotteryDrawingReports2.Designer.cs">
+      <DependentUpon>201707131119522_LotteryDrawingReports2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201707191747461_OfficeHourSlots.cs" />
+    <Compile Include="Migrations\201707191747461_OfficeHourSlots.Designer.cs">
+      <DependentUpon>201707191747461_OfficeHourSlots.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201708050915055_Contact_v1.cs" />
+    <Compile Include="Migrations\201708050915055_Contact_v1.Designer.cs">
+      <DependentUpon>201708050915055_Contact_v1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201710260713244_MemberLinkingv1.cs" />
+    <Compile Include="Migrations\201710260713244_MemberLinkingv1.designer.cs">
+      <DependentUpon>201710260713244_MemberLinkingv1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201711161521334_LotteryV3.cs" />
+    <Compile Include="Migrations\201711161521334_LotteryV3.designer.cs">
+      <DependentUpon>201711161521334_LotteryV3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201712271149410_ExamV2.cs" />
+    <Compile Include="Migrations\201712271149410_ExamV2.designer.cs">
+      <DependentUpon>201712271149410_ExamV2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201712291128017_ExamV3.cs" />
+    <Compile Include="Migrations\201712291128017_ExamV3.designer.cs">
+      <DependentUpon>201712291128017_ExamV3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201712291440413_ExamV4.cs" />
+    <Compile Include="Migrations\201712291440413_ExamV4.designer.cs">
+      <DependentUpon>201712291440413_ExamV4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201801161623452_LotteryV4.cs" />
+    <Compile Include="Migrations\201801161623452_LotteryV4.designer.cs">
+      <DependentUpon>201801161623452_LotteryV4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201801191110037_CurriculumV2.cs" />
+    <Compile Include="Migrations\201801191110037_CurriculumV2.designer.cs">
+      <DependentUpon>201801191110037_CurriculumV2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201801281410130_CurriculumV3.cs" />
+    <Compile Include="Migrations\201801281410130_CurriculumV3.designer.cs">
+      <DependentUpon>201801281410130_CurriculumV3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201802131606435_CurriculumV4.cs" />
+    <Compile Include="Migrations\201802131606435_CurriculumV4.designer.cs">
+      <DependentUpon>201802131606435_CurriculumV4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201802231632051_CurriculumV5.cs" />
+    <Compile Include="Migrations\201802231632051_CurriculumV5.designer.cs">
+      <DependentUpon>201802231632051_CurriculumV5.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201805120826108_MemberV3.cs" />
+    <Compile Include="Migrations\201805120826108_MemberV3.designer.cs">
+      <DependentUpon>201805120826108_MemberV3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201805140704211_ThesisV2.cs" />
+    <Compile Include="Migrations\201805140704211_ThesisV2.designer.cs">
+      <DependentUpon>201805140704211_ThesisV2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201805211534274_AdvertisementV3.cs" />
+    <Compile Include="Migrations\201805211534274_AdvertisementV3.designer.cs">
+      <DependentUpon>201805211534274_AdvertisementV3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201805281536058_AdvertisementV4.cs" />
+    <Compile Include="Migrations\201805281536058_AdvertisementV4.designer.cs">
+      <DependentUpon>201805281536058_AdvertisementV4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201805291538348_MiscV2.cs" />
+    <Compile Include="Migrations\201805291538348_MiscV2.designer.cs">
+      <DependentUpon>201805291538348_MiscV2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201806120521459_LotteryV5.cs" />
+    <Compile Include="Migrations\201806120521459_LotteryV5.designer.cs">
+      <DependentUpon>201806120521459_LotteryV5.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201806191501259_CurriculumV6.cs" />
+    <Compile Include="Migrations\201806191501259_CurriculumV6.designer.cs">
+      <DependentUpon>201806191501259_CurriculumV6.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201806210732289_LotteryV6.cs" />
+    <Compile Include="Migrations\201806210732289_LotteryV6.designer.cs">
+      <DependentUpon>201806210732289_LotteryV6.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201807030702493_LotteryV7.cs" />
+    <Compile Include="Migrations\201807030702493_LotteryV7.designer.cs">
+      <DependentUpon>201807030702493_LotteryV7.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201810281746535_Curriculum_v7.cs" />
+    <Compile Include="Migrations\201810281746535_Curriculum_v7.Designer.cs">
+      <DependentUpon>201810281746535_Curriculum_v7.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201811210725497_Curriculum_v8.cs" />
+    <Compile Include="Migrations\201811210725497_Curriculum_v8.Designer.cs">
+      <DependentUpon>201811210725497_Curriculum_v8.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201811221848527_Curiclum_v9.cs" />
+    <Compile Include="Migrations\201811221848527_Curiclum_v9.Designer.cs">
+      <DependentUpon>201811221848527_Curiclum_v9.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201902111618292_ThesisV3.cs" />
+    <Compile Include="Migrations\201902111618292_ThesisV3.Designer.cs">
+      <DependentUpon>201902111618292_ThesisV3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201903081605249_ThesisV4.cs" />
+    <Compile Include="Migrations\201903081605249_ThesisV4.Designer.cs">
+      <DependentUpon>201903081605249_ThesisV4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202001231407182_Internship_v1.cs" />
+    <Compile Include="Migrations\202001231407182_Internship_v1.Designer.cs">
+      <DependentUpon>202001231407182_Internship_v1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202001280925458_ThesisV5.cs" />
+    <Compile Include="Migrations\202001280925458_ThesisV5.Designer.cs">
+      <DependentUpon>202001280925458_ThesisV5.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202002071027041_InternshipV2.cs" />
+    <Compile Include="Migrations\202002071027041_InternshipV2.Designer.cs">
+      <DependentUpon>202002071027041_InternshipV2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202003181950178_ContentChannelV1.cs" />
+    <Compile Include="Migrations\202003181950178_ContentChannelV1.Designer.cs">
+      <DependentUpon>202003181950178_ContentChannelV1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202003230746484_VirtualRoomsV1.cs" />
+    <Compile Include="Migrations\202003230746484_VirtualRoomsV1.Designer.cs">
+      <DependentUpon>202003230746484_VirtualRoomsV1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202004260740320_Assessment_V1.cs" />
+    <Compile Include="Migrations\202004260740320_Assessment_V1.Designer.cs">
+      <DependentUpon>202004260740320_Assessment_V1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202004261031222_Assessment_V2.cs" />
+    <Compile Include="Migrations\202004261031222_Assessment_V2.Designer.cs">
+      <DependentUpon>202004261031222_Assessment_V2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202005150844532_Autonomy_V1.cs" />
+    <Compile Include="Migrations\202005150844532_Autonomy_V1.Designer.cs">
+      <DependentUpon>202005150844532_Autonomy_V1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202105021532090_ThesisV6.cs" />
+    <Compile Include="Migrations\202105021532090_ThesisV6.Designer.cs">
+      <DependentUpon>202105021532090_ThesisV6.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202105051409293_AssessmentV3.cs" />
+    <Compile Include="Migrations\202105051409293_AssessmentV3.Designer.cs">
+      <DependentUpon>202105051409293_AssessmentV3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202107281605256_ScriptShop_v01.cs" />
+    <Compile Include="Migrations\202107281605256_ScriptShop_v01.Designer.cs">
+      <DependentUpon>202107281605256_ScriptShop_v01.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202107290817062_ScriptShop_v02.cs" />
+    <Compile Include="Migrations\202107290817062_ScriptShop_v02.Designer.cs">
+      <DependentUpon>202107290817062_ScriptShop_v02.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202108191431085_ScriptShop_v03.cs" />
+    <Compile Include="Migrations\202108191431085_ScriptShop_v03.Designer.cs">
+      <DependentUpon>202108191431085_ScriptShop_v03.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202108191601437_ScriptShop_v04.cs" />
+    <Compile Include="Migrations\202108191601437_ScriptShop_v04.Designer.cs">
+      <DependentUpon>202108191601437_ScriptShop_v04.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202201230951440_ModuleCatalogV1.cs" />
+    <Compile Include="Migrations\202201230951440_ModuleCatalogV1.Designer.cs">
+      <DependentUpon>202201230951440_ModuleCatalogV1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202201231504099_ModuleCatalogV2.cs" />
+    <Compile Include="Migrations\202201231504099_ModuleCatalogV2.Designer.cs">
+      <DependentUpon>202201231504099_ModuleCatalogV2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202206281831361_ModuleCatalogV3.cs" />
+    <Compile Include="Migrations\202206281831361_ModuleCatalogV3.designer.cs">
+      <DependentUpon>202206281831361_ModuleCatalogV3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202207071429550_ConsolidationStep01.cs" />
+    <Compile Include="Migrations\202207071429550_ConsolidationStep01.designer.cs">
+      <DependentUpon>202207071429550_ConsolidationStep01.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202207071622314_ConsolidationStep02.cs" />
+    <Compile Include="Migrations\202207071622314_ConsolidationStep02.designer.cs">
+      <DependentUpon>202207071622314_ConsolidationStep02.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202207081029419_ConsolidationStep04.cs" />
+    <Compile Include="Migrations\202207081029419_ConsolidationStep04.designer.cs">
+      <DependentUpon>202207081029419_ConsolidationStep04.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202207081045557_ConsolidatinStep05.cs" />
+    <Compile Include="Migrations\202207081045557_ConsolidatinStep05.designer.cs">
+      <DependentUpon>202207081045557_ConsolidatinStep05.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202207140616054_ModuleCatalogV4.cs" />
+    <Compile Include="Migrations\202207140616054_ModuleCatalogV4.designer.cs">
+      <DependentUpon>202207140616054_ModuleCatalogV4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202207140851408_MouleCatalogV5.cs" />
+    <Compile Include="Migrations\202207140851408_MouleCatalogV5.designer.cs">
+      <DependentUpon>202207140851408_MouleCatalogV5.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202207231637479_ModuleCatalogV6.cs" />
+    <Compile Include="Migrations\202207231637479_ModuleCatalogV6.designer.cs">
+      <DependentUpon>202207231637479_ModuleCatalogV6.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202208041624015_ModuleCatalogV7.cs" />
+    <Compile Include="Migrations\202208041624015_ModuleCatalogV7.designer.cs">
+      <DependentUpon>202208041624015_ModuleCatalogV7.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202208041711143_ModuleCatalogV8.cs" />
+    <Compile Include="Migrations\202208041711143_ModuleCatalogV8.designer.cs">
+      <DependentUpon>202208041711143_ModuleCatalogV8.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202208051641138_LabelSetsV1.cs" />
+    <Compile Include="Migrations\202208051641138_LabelSetsV1.designer.cs">
+      <DependentUpon>202208051641138_LabelSetsV1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202208120848358_ModuleCatalogV9.cs" />
+    <Compile Include="Migrations\202208120848358_ModuleCatalogV9.designer.cs">
+      <DependentUpon>202208120848358_ModuleCatalogV9.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202208180830247_LabelSetV2.cs" />
+    <Compile Include="Migrations\202208180830247_LabelSetV2.designer.cs">
+      <DependentUpon>202208180830247_LabelSetV2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202303271226315_ModuleDescV1.cs" />
+    <Compile Include="Migrations\202303271226315_ModuleDescV1.designer.cs">
+      <DependentUpon>202303271226315_ModuleDescV1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202304031419526_ModuleDescV2.cs" />
+    <Compile Include="Migrations\202304031419526_ModuleDescV2.designer.cs">
+      <DependentUpon>202304031419526_ModuleDescV2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202305090708172_ModuleDescV3.cs" />
+    <Compile Include="Migrations\202305090708172_ModuleDescV3.designer.cs">
+      <DependentUpon>202305090708172_ModuleDescV3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202305120654380_ModuleDescV4.cs" />
+    <Compile Include="Migrations\202305120654380_ModuleDescV4.designer.cs">
+      <DependentUpon>202305120654380_ModuleDescV4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202305151618081_ModuleDescV5.cs" />
+    <Compile Include="Migrations\202305151618081_ModuleDescV5.designer.cs">
+      <DependentUpon>202305151618081_ModuleDescV5.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202305161630577_ModuleDescV6.cs" />
+    <Compile Include="Migrations\202305161630577_ModuleDescV6.designer.cs">
+      <DependentUpon>202305161630577_ModuleDescV6.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202305260935168_BulletinBoardV1.cs" />
+    <Compile Include="Migrations\202305260935168_BulletinBoardV1.designer.cs">
+      <DependentUpon>202305260935168_BulletinBoardV1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202306070622575_ModuleDescV7.cs" />
+    <Compile Include="Migrations\202306070622575_ModuleDescV7.designer.cs">
+      <DependentUpon>202306070622575_ModuleDescV7.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202306261544050_ModuleDescV8.cs" />
+    <Compile Include="Migrations\202306261544050_ModuleDescV8.designer.cs">
+      <DependentUpon>202306261544050_ModuleDescV8.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202308160912457_InstitutionV03.cs" />
+    <Compile Include="Migrations\202308160912457_InstitutionV03.designer.cs">
+      <DependentUpon>202308160912457_InstitutionV03.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202310141528160_PlanningV01.cs" />
+    <Compile Include="Migrations\202310141528160_PlanningV01.designer.cs">
+      <DependentUpon>202310141528160_PlanningV01.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202311111534289_RoomManagementv01.cs" />
+    <Compile Include="Migrations\202311111534289_RoomManagementv01.designer.cs">
+      <DependentUpon>202311111534289_RoomManagementv01.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202311181629042_ModuleDescV09.cs" />
+    <Compile Include="Migrations\202311181629042_ModuleDescV09.designer.cs">
+      <DependentUpon>202311181629042_ModuleDescV09.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202312031145227_ModuleDescV10.cs" />
+    <Compile Include="Migrations\202312031145227_ModuleDescV10.designer.cs">
+      <DependentUpon>202312031145227_ModuleDescV10.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202312161308565_RoomManagementV02.cs" />
+    <Compile Include="Migrations\202312161308565_RoomManagementV02.designer.cs">
+      <DependentUpon>202312161308565_RoomManagementV02.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202312181621330_ModuleDescV11.cs" />
+    <Compile Include="Migrations\202312181621330_ModuleDescV11.designer.cs">
+      <DependentUpon>202312181621330_ModuleDescV11.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202312291132373_ModuleDescV12.cs" />
+    <Compile Include="Migrations\202312291132373_ModuleDescV12.designer.cs">
+      <DependentUpon>202312291132373_ModuleDescV12.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202401040959216_LotteryV8.cs" />
+    <Compile Include="Migrations\202401040959216_LotteryV8.designer.cs">
+      <DependentUpon>202401040959216_LotteryV8.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202401111813138_AlumniV1.cs" />
+    <Compile Include="Migrations\202401111813138_AlumniV1.designer.cs">
+      <DependentUpon>202401111813138_AlumniV1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202401211702389_AlumniV2.cs" />
+    <Compile Include="Migrations\202401211702389_AlumniV2.designer.cs">
+      <DependentUpon>202401211702389_AlumniV2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202401231319565_AlumniV3.cs" />
+    <Compile Include="Migrations\202401231319565_AlumniV3.designer.cs">
+      <DependentUpon>202401231319565_AlumniV3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202402071009505_LotteryV9.cs" />
+    <Compile Include="Migrations\202402071009505_LotteryV9.designer.cs">
+      <DependentUpon>202402071009505_LotteryV9.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202402140727276_LotteryV10.cs" />
+    <Compile Include="Migrations\202402140727276_LotteryV10.designer.cs">
+      <DependentUpon>202402140727276_LotteryV10.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202402151330014_AlumniV4.cs" />
+    <Compile Include="Migrations\202402151330014_AlumniV4.designer.cs">
+      <DependentUpon>202402151330014_AlumniV4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202403250914102_MiscMarch2024.cs" />
+    <Compile Include="Migrations\202403250914102_MiscMarch2024.Designer.cs">
+      <DependentUpon>202403250914102_MiscMarch2024.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202405170920420_RoomOwnerV2.cs" />
+    <Compile Include="Migrations\202405170920420_RoomOwnerV2.Designer.cs">
+      <DependentUpon>202405170920420_RoomOwnerV2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202406110713469_CurrModules.cs" />
+    <Compile Include="Migrations\202406110713469_CurrModules.Designer.cs">
+      <DependentUpon>202406110713469_CurrModules.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202501111438304_RoomOwnerV3.cs" />
+    <Compile Include="Migrations\202501111438304_RoomOwnerV3.Designer.cs">
+      <DependentUpon>202501111438304_RoomOwnerV3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202501121647564_RoomOwnerV4.cs" />
+    <Compile Include="Migrations\202501121647564_RoomOwnerV4.Designer.cs">
+      <DependentUpon>202501121647564_RoomOwnerV4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202509080623190_r_0_19_0.cs" />
+    <Compile Include="Migrations\202509080623190_r_0_19_0.Designer.cs">
+      <DependentUpon>202509080623190_r_0_19_0.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202509231407232_r_0_19_2.cs" />
+    <Compile Include="Migrations\202509231407232_r_0_19_2.Designer.cs">
+      <DependentUpon>202509231407232_r_0_19_2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202511131257041_ApiKeyV1.cs" />
+    <Compile Include="Migrations\202511131257041_ApiKeyV1.Designer.cs">
+      <DependentUpon>202511131257041_ApiKeyV1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202511231012031_r_0_21_0.cs" />
+    <Compile Include="Migrations\202511231012031_r_0_21_0.Designer.cs">
+      <DependentUpon>202511231012031_r_0_21_0.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202511251729412_r_0_22_0.cs" />
+    <Compile Include="Migrations\202511251729412_r_0_22_0.Designer.cs">
+      <DependentUpon>202511251729412_r_0_22_0.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\Configuration.cs" />
+    <Compile Include="ModuleAccreditation.cs" />
+    <Compile Include="ModuleSubject.cs" />
+    <Compile Include="ModuleExam.cs" />
+    <Compile Include="ModuleMapping.cs" />
+    <Compile Include="ModuleTrial.cs" />
+    <Compile Include="Newsletter.cs" />
+    <Compile Include="ActivityDate.cs" />
+    <Compile Include="NotificationState.cs" />
+    <Compile Include="Occurrence.cs" />
+    <Compile Include="OccurrenceDrawing.cs" />
+    <Compile Include="OccurrenceGroup.cs" />
+    <Compile Include="OccurrenceSubscription.cs" />
+    <Compile Include="OfficeHour.cs" />
+    <Compile Include="Organisation.cs" />
+    <Compile Include="OrganiserMember.cs" />
+    <Compile Include="PersonalContact.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="$(SolutionDir)\SolutionInfo.cs" Condition="Exists('$(SolutionDir)\SolutionInfo.cs')">
+      <link>Properties\SolutionInfo.cs</link>
+    </Compile>
+    <Compile Include="Reservation.cs" />
+    <Compile Include="Room.cs" />
+    <Compile Include="RoomAllocationChange.cs" />
+    <Compile Include="RoomAssignment.cs" />
+    <Compile Include="RoomBooking.cs" />
+    <Compile Include="RoomEquipment.cs" />
+    <Compile Include="Script.cs" />
+    <Compile Include="Semester.cs" />
+    <Compile Include="SemesterDate.cs" />
+    <Compile Include="SemesterGroup.cs" />
+    <Compile Include="ActivitySlot.cs" />
+    <Compile Include="Curriculum.cs" />
+    <Compile Include="SemesterSubscription.cs" />
+    <Compile Include="SemesterTopic.cs" />
+    <Compile Include="Student.cs" />
+    <Compile Include="StudentExam.cs" />
+    <Compile Include="Subscription.cs" />
+    <Compile Include="SubscriptionDrawing.cs" />
+    <Compile Include="Supervision.cs" />
+    <Compile Include="Supervisor.cs" />
+    <Compile Include="Tag.cs" />
+    <Compile Include="Thesis.cs" />
+    <Compile Include="ThesisAnnouncement.cs" />
+    <Compile Include="ThesisFeedback.cs" />
+    <Compile Include="ThesisProvider.cs" />
+    <Compile Include="ThesisWorkflow.cs" />
+    <Compile Include="TimeTableDbContext.cs" />
+    <Compile Include="VirtualRoom.cs" />
+    <Compile Include="VirtualRoomAccess.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Migrations\201411090617524_SeemsterGroup.resx">
+      <DependentUpon>201411090617524_SeemsterGroup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411210710165_InfoscreenPublishing.resx">
+      <DependentUpon>201411210710165_InfoscreenPublishing.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501101644232_OccurrenceGroup.resx">
+      <DependentUpon>201501101644232_OccurrenceGroup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501190915588_Faculty.resx">
+      <DependentUpon>201501190915588_Faculty.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501201728278_Occurrence.resx">
+      <DependentUpon>201501201728278_Occurrence.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501250940554_GroupTemplates.resx">
+      <DependentUpon>201501250940554_GroupTemplates.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502010654193_OccSemGroups.resx">
+      <DependentUpon>201502010654193_OccSemGroups.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503211534117_RoomReservations.resx">
+      <DependentUpon>201503211534117_RoomReservations.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201510190548052_Alumnae.resx">
+      <DependentUpon>201510190548052_Alumnae.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201510251754102_ChangeLogs.resx">
+      <DependentUpon>201510251754102_ChangeLogs.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511171821530_Notifications.resx">
+      <DependentUpon>201511171821530_Notifications.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201512301403257_Curriculum.resx">
+      <DependentUpon>201512301403257_Curriculum.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201602100849187_Lottery.resx">
+      <DependentUpon>201602100849187_Lottery.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603170611396_Studienverlauf.resx">
+      <DependentUpon>201603170611396_Studienverlauf.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201607130719061_MemberRights.resx">
+      <DependentUpon>201607130719061_MemberRights.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201608010616597_SemesterDate.resx">
+      <DependentUpon>201608010616597_SemesterDate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201612281759155_R2016_3.resx">
+      <DependentUpon>201612281759155_R2016_3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201702030859143_SemesterGroup.resx">
+      <DependentUpon>201702030859143_SemesterGroup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201703130951483_Accredititation.resx">
+      <DependentUpon>201703130951483_Accredititation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201704261605382_CourseLink.resx">
+      <DependentUpon>201704261605382_CourseLink.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201705050822189_ThesisMarketplace.resx">
+      <DependentUpon>201705050822189_ThesisMarketplace.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201707010833049_ChapterTopics.resx">
+      <DependentUpon>201707010833049_ChapterTopics.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201707021018113_LotteryV2.resx">
+      <DependentUpon>201707021018113_LotteryV2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201707071340514_OrganiserVisible.resx">
+      <DependentUpon>201707071340514_OrganiserVisible.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201707131013101_LotteryDrawingReports.resx">
+      <DependentUpon>201707131013101_LotteryDrawingReports.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201707131119522_LotteryDrawingReports2.resx">
+      <DependentUpon>201707131119522_LotteryDrawingReports2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201707191747461_OfficeHourSlots.resx">
+      <DependentUpon>201707191747461_OfficeHourSlots.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201708050915055_Contact_v1.resx">
+      <DependentUpon>201708050915055_Contact_v1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201710260713244_MemberLinkingv1.resx">
+      <DependentUpon>201710260713244_MemberLinkingv1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201711161521334_LotteryV3.resx">
+      <DependentUpon>201711161521334_LotteryV3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201712271149410_ExamV2.resx">
+      <DependentUpon>201712271149410_ExamV2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201712291128017_ExamV3.resx">
+      <DependentUpon>201712291128017_ExamV3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201712291440413_ExamV4.resx">
+      <DependentUpon>201712291440413_ExamV4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201801161623452_LotteryV4.resx">
+      <DependentUpon>201801161623452_LotteryV4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201801191110037_CurriculumV2.resx">
+      <DependentUpon>201801191110037_CurriculumV2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201801281410130_CurriculumV3.resx">
+      <DependentUpon>201801281410130_CurriculumV3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201802131606435_CurriculumV4.resx">
+      <DependentUpon>201802131606435_CurriculumV4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201802231632051_CurriculumV5.resx">
+      <DependentUpon>201802231632051_CurriculumV5.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201805120826108_MemberV3.resx">
+      <DependentUpon>201805120826108_MemberV3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201805140704211_ThesisV2.resx">
+      <DependentUpon>201805140704211_ThesisV2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201805211534274_AdvertisementV3.resx">
+      <DependentUpon>201805211534274_AdvertisementV3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201805281536058_AdvertisementV4.resx">
+      <DependentUpon>201805281536058_AdvertisementV4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201805291538348_MiscV2.resx">
+      <DependentUpon>201805291538348_MiscV2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201806120521459_LotteryV5.resx">
+      <DependentUpon>201806120521459_LotteryV5.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201806191501259_CurriculumV6.resx">
+      <DependentUpon>201806191501259_CurriculumV6.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201806210732289_LotteryV6.resx">
+      <DependentUpon>201806210732289_LotteryV6.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201807030702493_LotteryV7.resx">
+      <DependentUpon>201807030702493_LotteryV7.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201810281746535_Curriculum_v7.resx">
+      <DependentUpon>201810281746535_Curriculum_v7.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201811210725497_Curriculum_v8.resx">
+      <DependentUpon>201811210725497_Curriculum_v8.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201811221848527_Curiclum_v9.resx">
+      <DependentUpon>201811221848527_Curiclum_v9.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201902111618292_ThesisV3.resx">
+      <DependentUpon>201902111618292_ThesisV3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201903081605249_ThesisV4.resx">
+      <DependentUpon>201903081605249_ThesisV4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202001231407182_Internship_v1.resx">
+      <DependentUpon>202001231407182_Internship_v1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202001280925458_ThesisV5.resx">
+      <DependentUpon>202001280925458_ThesisV5.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202002071027041_InternshipV2.resx">
+      <DependentUpon>202002071027041_InternshipV2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202003181950178_ContentChannelV1.resx">
+      <DependentUpon>202003181950178_ContentChannelV1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202003230746484_VirtualRoomsV1.resx">
+      <DependentUpon>202003230746484_VirtualRoomsV1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202004260740320_Assessment_V1.resx">
+      <DependentUpon>202004260740320_Assessment_V1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202004261031222_Assessment_V2.resx">
+      <DependentUpon>202004261031222_Assessment_V2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202005150844532_Autonomy_V1.resx">
+      <DependentUpon>202005150844532_Autonomy_V1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202105021532090_ThesisV6.resx">
+      <DependentUpon>202105021532090_ThesisV6.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202105051409293_AssessmentV3.resx">
+      <DependentUpon>202105051409293_AssessmentV3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202107281605256_ScriptShop_v01.resx">
+      <DependentUpon>202107281605256_ScriptShop_v01.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202107290817062_ScriptShop_v02.resx">
+      <DependentUpon>202107290817062_ScriptShop_v02.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202108191431085_ScriptShop_v03.resx">
+      <DependentUpon>202108191431085_ScriptShop_v03.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202108191601437_ScriptShop_v04.resx">
+      <DependentUpon>202108191601437_ScriptShop_v04.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202201230951440_ModuleCatalogV1.resx">
+      <DependentUpon>202201230951440_ModuleCatalogV1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202201231504099_ModuleCatalogV2.resx">
+      <DependentUpon>202201231504099_ModuleCatalogV2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202206281831361_ModuleCatalogV3.resx">
+      <DependentUpon>202206281831361_ModuleCatalogV3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202207071429550_ConsolidationStep01.resx">
+      <DependentUpon>202207071429550_ConsolidationStep01.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202207071622314_ConsolidationStep02.resx">
+      <DependentUpon>202207071622314_ConsolidationStep02.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202207081029419_ConsolidationStep04.resx">
+      <DependentUpon>202207081029419_ConsolidationStep04.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202207081045557_ConsolidatinStep05.resx">
+      <DependentUpon>202207081045557_ConsolidatinStep05.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202207140616054_ModuleCatalogV4.resx">
+      <DependentUpon>202207140616054_ModuleCatalogV4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202207140851408_MouleCatalogV5.resx">
+      <DependentUpon>202207140851408_MouleCatalogV5.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202207231637479_ModuleCatalogV6.resx">
+      <DependentUpon>202207231637479_ModuleCatalogV6.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202208041624015_ModuleCatalogV7.resx">
+      <DependentUpon>202208041624015_ModuleCatalogV7.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202208041711143_ModuleCatalogV8.resx">
+      <DependentUpon>202208041711143_ModuleCatalogV8.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202208051641138_LabelSetsV1.resx">
+      <DependentUpon>202208051641138_LabelSetsV1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202208120848358_ModuleCatalogV9.resx">
+      <DependentUpon>202208120848358_ModuleCatalogV9.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202208180830247_LabelSetV2.resx">
+      <DependentUpon>202208180830247_LabelSetV2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202303271226315_ModuleDescV1.resx">
+      <DependentUpon>202303271226315_ModuleDescV1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202304031419526_ModuleDescV2.resx">
+      <DependentUpon>202304031419526_ModuleDescV2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202305090708172_ModuleDescV3.resx">
+      <DependentUpon>202305090708172_ModuleDescV3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202305120654380_ModuleDescV4.resx">
+      <DependentUpon>202305120654380_ModuleDescV4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202305151618081_ModuleDescV5.resx">
+      <DependentUpon>202305151618081_ModuleDescV5.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202305161630577_ModuleDescV6.resx">
+      <DependentUpon>202305161630577_ModuleDescV6.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202305260935168_BulletinBoardV1.resx">
+      <DependentUpon>202305260935168_BulletinBoardV1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202306070622575_ModuleDescV7.resx">
+      <DependentUpon>202306070622575_ModuleDescV7.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202306261544050_ModuleDescV8.resx">
+      <DependentUpon>202306261544050_ModuleDescV8.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202308160912457_InstitutionV03.resx">
+      <DependentUpon>202308160912457_InstitutionV03.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202310141528160_PlanningV01.resx">
+      <DependentUpon>202310141528160_PlanningV01.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202311111534289_RoomManagementv01.resx">
+      <DependentUpon>202311111534289_RoomManagementv01.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202311181629042_ModuleDescV09.resx">
+      <DependentUpon>202311181629042_ModuleDescV09.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202312031145227_ModuleDescV10.resx">
+      <DependentUpon>202312031145227_ModuleDescV10.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202312161308565_RoomManagementV02.resx">
+      <DependentUpon>202312161308565_RoomManagementV02.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202312181621330_ModuleDescV11.resx">
+      <DependentUpon>202312181621330_ModuleDescV11.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202312291132373_ModuleDescV12.resx">
+      <DependentUpon>202312291132373_ModuleDescV12.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202401040959216_LotteryV8.resx">
+      <DependentUpon>202401040959216_LotteryV8.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202401111813138_AlumniV1.resx">
+      <DependentUpon>202401111813138_AlumniV1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202401211702389_AlumniV2.resx">
+      <DependentUpon>202401211702389_AlumniV2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202401231319565_AlumniV3.resx">
+      <DependentUpon>202401231319565_AlumniV3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202402071009505_LotteryV9.resx">
+      <DependentUpon>202402071009505_LotteryV9.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202402140727276_LotteryV10.resx">
+      <DependentUpon>202402140727276_LotteryV10.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202402151330014_AlumniV4.resx">
+      <DependentUpon>202402151330014_AlumniV4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202403250914102_MiscMarch2024.resx">
+      <DependentUpon>202403250914102_MiscMarch2024.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202405170920420_RoomOwnerV2.resx">
+      <DependentUpon>202405170920420_RoomOwnerV2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202406110713469_CurrModules.resx">
+      <DependentUpon>202406110713469_CurrModules.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202501111438304_RoomOwnerV3.resx">
+      <DependentUpon>202501111438304_RoomOwnerV3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202501121647564_RoomOwnerV4.resx">
+      <DependentUpon>202501121647564_RoomOwnerV4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202509080623190_r_0_19_0.resx">
+      <DependentUpon>202509080623190_r_0_19_0.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202509231407232_r_0_19_2.resx">
+      <DependentUpon>202509231407232_r_0_19_2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202511131257041_ApiKeyV1.resx">
+      <DependentUpon>202511131257041_ApiKeyV1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202511231012031_r_0_21_0.resx">
+      <DependentUpon>202511231012031_r_0_21_0.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202511251729412_r_0_22_0.resx">
+      <DependentUpon>202511251729412_r_0_22_0.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\..\packages\EntityFramework.6.5.1\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\..\packages\EntityFramework.6.5.1\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\..\packages\EntityFramework.6.5.1\build\EntityFramework.targets" Condition="Exists('..\..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

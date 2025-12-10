@@ -1,0 +1,76 @@
+﻿@using MyStik.TimeTable.Web.Helpers
+@model ICollection<MyStik.TimeTable.Data.ActivityOrganiser>
+@{
+    ViewBag.Title = "Index";
+}
+
+<div class="page-header">
+    <h1>
+        Veranstalter <small>Organisationen, Abteilungen</small>
+    </h1>
+</div>
+
+
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <a href="@Url.Action("Create")" class="btn btn-primary"><i class="fa fa-plus"></i> Hinzufügen</a>
+                    </div>
+                    <table class="table table-sm">
+                        <thead>
+                        <tr>
+                            <th>Kurzname</th>
+                            <th>Name</th>
+                            <th>Typ</th>
+                            <th>Mitglieder</th>
+                            <th>Admins</th>
+                            <th>Studiengänge</th>
+                            <th>Aktivitäten</th>
+                            <th>Raumzuordnungen</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var org in Model)
+                        {
+                            <tr>
+                                <td>@Html.FacultyLabel(org)</td>
+                                <td><a href="@Url.Action("Details", new {id = org.Id})">@org.Name</a></td>
+                                <td>
+                                    @if (org.IsFaculty)
+                                    {
+                                        if (org.IsStudent)
+                                        {
+                                            <div>Fachschaft</div>
+                                        }
+                                        else
+                                        {
+                                            <div>Fakultät</div>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        if (org.IsStudent)
+                                        {
+                                            <div>Zentrale Studierendenvertretung</div>
+                                        }
+                                        else
+                                        {
+                                            <div>Zentrale Abteilung</div>
+                                        }
+                                    }
+                                </td>
+                                <td>@org.Members.Count</td>
+                                <td>@org.Members.Count(x => x.IsAdmin)</td>
+                                <td>@org.Curricula.Count</td>
+                                <td>@org.Activities.Count</td>
+                                <td>@org.RoomAssignments.Count</td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+

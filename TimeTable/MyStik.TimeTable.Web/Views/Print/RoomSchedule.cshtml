@@ -1,0 +1,144 @@
+﻿@using System.Globalization
+@using MyStik.TimeTable.Web.Helpers
+@using MyStik.TimeTable.Web.Utils.Helper
+@model MyStik.TimeTable.Web.Models.RoomScheduleModel
+@{
+    ViewBag.Title = "Raumplan";
+    var now = DateTime.Now;
+
+    var calendarHeight = 395;
+    var calenderFontSize = "6pt";
+    var dateListFontSize = "6pt";
+    if (ViewBag.ShowCalendar)
+    {
+        if (ViewBag.ShowDateList)
+        {
+            calendarHeight = 520;
+            calenderFontSize = "8pt";
+        }
+        else
+        {
+            calendarHeight = 795;
+            calenderFontSize = "12pt";
+        }
+    }
+    else
+    {
+        dateListFontSize = "10pt";
+    }
+
+
+}
+
+@section styles
+{
+    <link href="~/Assets/libs/fullcalendar/main.min.css" rel="stylesheet" />
+
+    <style>
+        .container {
+            max-width: 720px;
+        }
+
+        .table-condensed-print > thead > tr > th,
+        .table-condensed-print > tbody > tr > th,
+        .table-condensed-print > tfoot > tr > th,
+        .table-condensed-print > thead > tr > td,
+        .table-condensed-print > tbody > tr > td,
+        .table-condensed-print > tfoot > tr > td {
+            padding: 2px;
+        }
+    </style>
+}
+
+    <div class="row">
+        <div class="col-sm-6">
+            <h5>Belegungsplan Raum @Model.Room.Number - @Model.Semester.Name</h5>
+            <h6>Stand: @now.ToString("dd.MM.yyyy HH:mm:ss")</h6>
+        </div>
+        <div class="col-sm-6">
+            <div class="top-0 end-0"><img src="@Url.Action("GetQrCode", new {id = Model.Room.Id})" style="height: 120px; width: auto" /></div>
+        </div>
+    </div>
+
+@if (ViewBag.ShowCalendar)
+{
+    <div class="row">
+        <div id="calendar" style="font-family: arial; font-size: @calenderFontSize">
+        </div>
+    </div>
+}
+
+@if (ViewBag.ShowDateList)
+{
+    <div class="row">
+
+        <table class="table table-sm-print table-striped" style="font-family: arial; font-size: @dateListFontSize">
+            <tbody>
+                @foreach (var date in Model.SingleDates.OrderBy(x => x.Begin))
+                {
+                    if (date.Begin.DayOfWeek != DayOfWeek.Saturday && date.Begin.DayOfWeek != DayOfWeek.Sunday && date.Begin > now)
+                    {
+                        <tr>
+                            <td>@date.Begin.Date.ToShortDateString()</td>
+                            <td>@DateTimeFormatInfo.CurrentInfo.GetAbbreviatedDayName(date.Begin.DayOfWeek)</td>
+                            <td>@date.Begin.ToString("HH:mm")</td>
+                            <td>@date.End.ToString("HH:mm")</td>
+                            <td>@date.Activity.ShortName.Truncate(6)</td>
+                            <td>@date.Activity.Name.Truncate(50)</td>
+                            <td>@Html.LecturerList(date.Hosts, false)</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+
+@section scripts
+{
+    <script src="~/Assets/libs/fullcalendar/main.min.js"></script>
+    <script src="~/Assets/libs/fullcalendar/locales/de.js"></script>
+    <script src="~/Assets/fillter/scripts/calendar.js"></script>
+
+    <script type="text/javascript">
+
+        $(document).ready(function() {
+            $('#loading').hide();
+
+
+            var myCalendar = initPrintCalendar(@calendarHeight, @Json.Encode(ViewBag.IsMoSa), '@ViewBag.DefaultDate');
+
+            myCalendar.addEventSource(
+                {
+                    url: '@Url.Action("RoomPrintPlan", "Calendar")',
+                    method: 'POST',
+                    extraParams: {
+                        roomId: '@Model.Room.Id',
+                        semId: '@Model.Semester.Id'
+                    },
+
+                }
+            );
+
+
+            @*
+                initPrintCalendar(@calendarHeight, @Json.Encode(ViewBag.IsMoSa));
+
+            $('#calendar').fullCalendar('removeEvents');
+
+            $('#calendar').fullCalendar('addEventSource',
+            {
+                url: '@Url.Action("RoomPrintPlan", "Calendar")',
+                type: 'POST',
+                data: {
+                    roomId: '@Model.Room.Id',
+                    semId: '@Model.Semester.Id'
+                }
+            });
+                *@
+
+        });
+
+    </script>
+}

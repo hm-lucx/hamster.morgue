@@ -1,0 +1,201 @@
+﻿@model MyStik.TimeTable.Web.Models.SemesterImportModel
+@{
+    ViewBag.Title = "Import Stundenplandaten";
+}
+
+@section styles
+{
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Assets/libs/bootstrap-datepicker/css/bootstrap-datepicker3.min.css")" />
+}
+
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h4>Import von Stundenplandaten aus Untis für @Model.Organiser.ShortName und Semester @Model.Semester.Name</h4>
+                <h5 class="card-title"><i class="bi bi-calendar"></i> Schritt 1 von 3: Angabe Zeitraum</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        @using (Html.BeginForm("SelectFiles", null, FormMethod.Post, null))
+                        {
+                            <fieldset>
+                                @Html.HiddenFor(m => m.OrganiserId)
+                                @Html.HiddenFor(m => m.SemesterId)
+
+
+                                <div class="row">
+                                    <label class="col-sm-3 form-label">Erster Vorlesungstag</label>
+                                    <div class="col-sm-6">
+                                        @Html.TextBoxFor(model => model.FirstDate, new { @class = "form-control datepicker" })
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <label class="col-sm-3 form-label">Letzter Vorlesungstag</label>
+                                    <div class="col-sm-6">
+                                        @Html.TextBoxFor(model => model.LastDate, new { @class = "form-control datepicker" })
+                                    </div>
+                                </div>
+
+
+
+                                <div class="row">
+                                    <label class="col-sm-3 form-label">Anzahl vorhandene Kurse in Datenbank</label>
+                                    <div class="col-sm-3">
+                                        <p id="courseCount" class="form-text">@Model.Existing</p>
+                                    </div>
+                                    @*
+            <div class="col-sm-3">
+                <a href="#" id="btnDelete" class="btn btn-danger"><i class="bi bi-trash"></i> löschen</a>
+            </div>
+                                    *@
+                                </div>
+                                @*
+        <div class="row">
+            <label class="col-sm-3 form-label">Fortschritt</label>
+            <div class="col-sm-9">
+                <div id="pogresslabel"></div>
+                <div class="progress">
+                    <div id="progressbar1" class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 0;">
+                        0%
+                    </div>
+                </div>
+            </div>
+        </div>
+                                *@
+                                @if (Model.Existing == 0)
+                                {
+                                    <div class="row">
+                                        <div class="offset-3 col-sm-9">
+                                            <button type="submit" class="btn btn-outline-primary"><i class="bi bi-chevron-right"></i> Weiter</button>
+                                        </div>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="row">
+                                        <div class="offset-3 col-sm-9">
+                                            <div class="alert alert-danger">Es wurden bereits Stundenplandaten importiert</div>
+                                        </div>
+                                    </div>
+                                }
+                            </fieldset>
+                        }
+                    </div>
+                    <div class="col-md-6">
+                        <div class="alert alert-info">
+                            <h5>Vorlesgungsfreie Zeiten</h5>
+                            <table class="table">
+                                <thead>
+                                <tr>
+                                    <th>Ergeignis</th>
+                                    <th>Von</th>
+                                    <th>Bis</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @foreach (var d in Model.Semester.Dates.Where(x => !x.HasCourses))
+                                {
+                                    if (d.Organiser == null || d.Organiser.Id == Model.Organiser.Id)
+                                    {
+                                        <tr>
+                                            <td>@d.Description</td>
+                                            <td>@d.From.ToShortDateString()</td>
+                                            <td>@d.To.ToShortDateString()</td>
+                                        </tr>
+                                    }
+                                }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+@section scripts {
+    <script type="text/javascript" src="@Url.Content("~/Assets/libs/bootstrap-datepicker/js/bootstrap-datepicker.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Assets/libs/bootstrap-datepicker/locales/bootstrap-datepicker.de.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Assets/fillter/scripts/datepicker.js")"></script>
+
+    @Scripts.Render("~/bundles/signalr")
+
+    <!--
+    Obwohl diese Datei so nicht existieren, wird das hier benötigt
+    Wahrscheinlich wird das erst zur Laufzeit erstellt
+    -->
+    <script src="~/signalr/hubs" type="text/javascript"></script>
+
+    <script type="text/javascript">
+
+        $(function() {
+            initDatePicker("datepicker", "@ViewBag.Culture.DateTimeFormat.ShortDatePattern", "@ViewBag.Culture.Name");
+
+            var connection = $.connection.gpUntisHub;
+
+            connection.client.updateProgress = function(message, perc1) {
+
+                $("#pogresslabel").html("<p>" + message + "</p>");
+                $("#progressbar1").html(perc1 + "%");
+                $("#progressbar1").css("width", perc1 + "%");
+            };
+
+            $("#btnDelete").click(function() {
+                var semId = $("#SemesterId").val();
+                var orgId = "@Model.Organiser.Id";
+
+                connection.server.deleteSemester(semId, orgId).done(function() {
+                    //                    alert("habe fertig");
+                });
+            });
+
+
+            $.connection.hub.start();
+        });
+
+        function onSemesterChanged() {
+            var semId = $("#SemesterId").val();
+            var orgId = "@Model.Organiser.Id";
+
+            $.ajax(
+                {
+                    type: "POST",
+                    url: '@Url.Action("GetCourseStat")',
+                    data: {
+                        semId: semId,
+                        orgId: orgId
+                    },
+                    success: function (data, success, xhr) {
+                        $("#courseCount").html(data.nCourses);
+                    }
+                });
+        }
+
+    </script>
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

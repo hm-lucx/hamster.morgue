@@ -1,0 +1,12 @@
+﻿@using MyStik.TimeTable.Web.Helpers
+@model ICollection<MyStik.TimeTable.Data.Course>
+           
+@foreach (var course in Model)
+{
+    <tr id="@course.Occurrence.Id">
+        <td>Neu</td>
+        <td>@course.Name (@course.ShortName)</td>
+        <td>@Html.GroupList(course.SemesterGroups)</td>
+        <td><button class="btn btn-outline-danger btn-sm" onclick="deleteRow('@course.Occurrence.Id');"><i class="bi bi-trash"></i></button></td>
+    </tr>
+}

@@ -1,0 +1,48 @@
+﻿@using MyStik.TimeTable.DataServices
+@using MyStik.TimeTable.Web.Models
+@using MyStik.TimeTable.Web.Helpers
+
+@{
+
+    ViewBag.Title = "Startseite";
+    Layout = "~/Views/Shared/_LayoutCAP.cshtml";
+}
+
+@section styles {
+}
+
+<div class="row justify-content-center">
+    <div class="col col-12">
+        <div class="card mt-4">
+            <div class="list-group">
+                <div class="list-group-item bg-light">
+                    <div class="row">
+                        <div class="col-sm-6 col-md-6 col-lg-4">
+                            <div class="row mt-2">
+                                <div class="col">
+                                    <a href="@Url.Action("Index", "Swagger")" aria-label="Weiter zur Dokumentation der API" class="list-group-item list-group-item-action bg-white" aria-current="true">
+                                        <div class="d-flex w-100 justify-content-between">
+                                            <h2 class="mb-1"><i class="bi bi-braces"></i> Morgue</h2>
+                                            <p>
+                                                <i class="bi bi-star-fill text-warning"></i>
+                                                <i class="bi bi-star-fill text-warning"></i>
+                                                <i class="bi bi-star text-warning"></i>
+                                                <i class="bi bi-star text-warning"></i>
+                                                <i class="bi bi-star text-warning"></i>
+                                            </p>
+                                        </div>
+                                        <p class="mb-1">
+                                            For developers - create your own apps using the HMster API
+                                        </p>
+                                        <small>weiter >></small>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

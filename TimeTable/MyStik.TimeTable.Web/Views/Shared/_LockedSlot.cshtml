@@ -1,0 +1,36 @@
+﻿@model MyStik.TimeTable.Data.ActivitySlot
+    
+<div id="@Model.Occurrence.Id">
+    @if (Model.Occurrence.IsAvailable)
+    {
+        <a href="@Url.Action("LockSlot", "OfficeHour", new {id=Model.Id})" class="btn btn-outline-secondary"><i class="bi bi-lock"></i> sperren</a>
+        @*
+            @Ajax.ActionButton("fa-lock", "Sperren", "LockSlot", "OfficeHour",
+                new {Id = Model.Id},
+                new AjaxOptions()
+                {
+                    HttpMethod = "Post",
+                    InsertionMode = InsertionMode.Replace,
+                    UpdateTargetId = Model.Occurrence.Id.ToString()
+                },
+                new {@class = "btn btn-default btn-xs"})
+        *@
+    }
+    else
+    {
+        <a href="@Url.Action("UnLockSlot", "OfficeHour", new {id=Model.Id})" class="btn btn-outline-secondary"><i class="bi bi-unlock"></i> freigeben</a>
+        @*
+            @Ajax.ActionButton("fa-unlock", "Freigeben", "UnLockSlot", "OfficeHour",
+                new { Id = Model.Id },
+                new AjaxOptions()
+                {
+                    HttpMethod = "Post",
+                    InsertionMode = InsertionMode.Replace,
+                    UpdateTargetId = Model.Occurrence.Id.ToString()
+                },
+                new { @class = "btn btn-default btn-xs" })
+        *@
+    }
+</div>
+
+

@@ -1,0 +1,652 @@
+﻿@model MyStik.TimeTable.Data.ActivityOrganiser
+@{
+    ViewBag.Title = "EditAdmins";
+}
+
+@section styles
+{
+    
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="@Url.Action("Faculty", "University", new {id=Model.Id})">@Model.ShortName</a></li>
+                <li class="breadcrumb-item"><a href="@Url.Action("Admins", "Organiser", new {id=Model.Id})">Rechte & Rollen</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Admin-Rollen</li>
+            </ol>
+        </nav>
+
+    </div>
+</div>
+
+<div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title">
+                        <i class="bi bi-people"></i> Lehrende / Personen
+                    </h4>
+                </div>
+                <div class="list-group">
+                    <div class="list-group-item">
+                        @using (Ajax.BeginForm("AddMemberAdminRight", null, null,
+                            new AjaxOptions
+                            {
+                                HttpMethod = "Post",
+                                InsertionMode = InsertionMode.Replace,
+                                UpdateTargetId = "tabMemberAdmin"
+                            },
+                            new { @class = "row row-cols-lg-auto g-3 align-items-center", role = "form" }))
+                        {
+                            @Html.HiddenFor(m => m.Id)
+                            <div class="col-12">
+                                <div class="form-floating mb-3">
+                                    <input type="text" name="memberAdminName" id="memberAdminName" placeholder="Kurzname eingeben" class="form-control" />
+                                    <label for="memberAdminName">Kurzname Lehrende:r</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-outline-primary">Hinzufügen</button>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div id="tabMemberAdmin" class="card-body">
+                    @{ ViewBag.AdminRight = "Member"; }
+                    @Html.Partial("_MemberRow", Model.Members.Where(x => x.IsMemberAdmin).ToList())
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title">
+                        <i class="bi bi-activity"></i> Lehrveranstaltungen
+                    </h4>
+                    <div class="list-group">
+                        <div class="list-group-item">
+
+                            @using (Ajax.BeginForm("AddCourseAdminRight", null, null,
+                                new AjaxOptions
+                                {
+                                    HttpMethod = "Post",
+                                    InsertionMode = InsertionMode.Replace,
+                                    UpdateTargetId = "tabCourseAdmin"
+                                },
+                                new { @class = "row row-cols-lg-auto g-3 align-items-center", role = "form" }))
+                            {
+                                @Html.HiddenFor(m => m.Id)
+                                <div class="col-12">
+                                    <div class="form-floating mb-3">
+                                        <input type="text" name="courseAdminName" id="courseAdminName" placeholder="Kurzname eingeben" class="form-control" />
+                                        <label for="courseAdminName">Kurzname Lehrende:r</label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-outline-primary">Hinzufügen</button>
+                                </div>
+
+                            }
+                        </div>
+                    </div>
+                    <div id="tabCourseAdmin" class="card-body">
+                        @{ ViewBag.AdminRight = "Course"; }
+                        @Html.Partial("_MemberRow", Model.Members.Where(x => x.IsCourseAdmin).ToList())
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title">
+                        <i class="bi bi-book"></i> Studiengänge
+                    </h4>
+                </div>
+                <div class="list-group">
+                    <div class="list-group-item">
+
+                        @using (Ajax.BeginForm("AddCurriculumAdminRight", null, null,
+                            new AjaxOptions
+                            {
+                                HttpMethod = "Post",
+                                InsertionMode = InsertionMode.Replace,
+                                UpdateTargetId = "tabCurriculumAdmin"
+                            },
+                            new { @class = "row row-cols-lg-auto g-3 align-items-center", role = "form" }))
+                        {
+                            @Html.HiddenFor(m => m.Id)
+                            <div class="col-12">
+                                <div class="form-floating mb-3">
+                                    <input type="text" name="curriculumAdminName" id="curriculumAdminName" placeholder="Kurzname eingeben" class="form-control" />
+                                    <label for="curriculumAdminName">Kurzname Lehrende:r</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-outline-primary">Hinzufügen</button>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div id="tabCurriculumAdmin" class="card-body">
+                    @{ ViewBag.AdminRight = "Curriculum"; }
+                    @Html.Partial("_MemberRow", Model.Members.Where(x => x.IsCurriculumAdmin).ToList())
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title">
+                        <i class="bi bi-building"></i> Räume
+                    </h4>
+                </div>
+                <div class="list-group">
+                    <div class="list-group-item">
+
+                        @using (Ajax.BeginForm("AddRoomAdminRight", null, null,
+                            new AjaxOptions
+                            {
+                                HttpMethod = "Post",
+                                InsertionMode = InsertionMode.Replace,
+                                UpdateTargetId = "tabRoomAdmin"
+                            },
+                            new { @class = "row row-cols-lg-auto g-3 align-items-center", role = "form" }))
+                        {
+                            @Html.HiddenFor(m => m.Id)
+                            <div class="col-12">
+                                <div class="form-floating mb-3">
+                                    <input type="text" name="roomAdminName" id="roomAdminName" placeholder="Kurzname eingeben" class="form-control" />
+                                    <label for="roomAdminName">Kurzname Lehrende:r</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-outline-primary">Hinzufügen</button>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div id="tabRoomAdmin" class="card-body">
+                    @{ ViewBag.AdminRight = "Room"; }
+                    @Html.Partial("_MemberRow", Model.Members.Where(x => x.IsRoomAdmin).ToList())
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title">
+                        <i class="bi bi-egg"></i> Veranstaltungen
+                    </h4>
+                </div>
+                <div class="list-group">
+                    <div class="list-group-item">
+                        @using (Ajax.BeginForm("AddEventAdminRight", null, null,
+                            new AjaxOptions
+                            {
+                                HttpMethod = "Post",
+                                InsertionMode = InsertionMode.Replace,
+                                UpdateTargetId = "tabEventAdmin"
+                            },
+                            new { @class = "row row-cols-lg-auto g-3 align-items-center", role = "form" }))
+                        {
+                            @Html.HiddenFor(m => m.Id)
+                            <div class="col-12">
+                                <div class="form-floating mb-3">
+                                    <input type="text" name="eventAdminName" id="eventAdminName" placeholder="Kurzname eingeben" class="form-control" />
+                                    <label for="eventAdminName">Kurzname Lehrende:r</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-outline-primary">Hinzufügen</button>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div id="tabEventAdmin" class="card-body">
+                    @{ ViewBag.AdminRight = "Event"; }
+                    @Html.Partial("_MemberRow", Model.Members.Where(x => x.IsEventAdmin).ToList())
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title">
+                        <i class="bi bi-envelope"></i> Newsletter
+                    </h4>
+                </div>
+                <div class="list-group">
+                    <div class="list-group-item">
+                        @using (Ajax.BeginForm("AddNewsletterAdminRight", null, null,
+                            new AjaxOptions
+                            {
+                                HttpMethod = "Post",
+                                InsertionMode = InsertionMode.Replace,
+                                UpdateTargetId = "tabNewsletterAdmin"
+                            },
+                            new { @class = "row row-cols-lg-auto g-3 align-items-center", role = "form" }))
+                        {
+                            @Html.HiddenFor(m => m.Id)
+                            <div class="col-12">
+                                <div class="form-floating mb-3">
+                                    <input type="text" name="newsletterAdminName" id="newsletterAdminName" placeholder="Kurzname eingeben" class="form-control" />
+                                    <label for="newsletterAdminName">Kurzname Lehrende:r</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-outline-primary">Hinzufügen</button>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div id="tabNewsletterAdmin" class="card-body">
+                    @{ ViewBag.AdminRight = "Newsletter"; }
+                    @Html.Partial("_MemberRow", Model.Members.Where(x => x.IsNewsAdmin).ToList())
+                </div>
+            </div>
+        </div>
+    </div>
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">
+                    <i class="bi bi-chat"></i> Studierende
+                </h4>
+            </div>
+
+            <div class="list-group">
+                <div class="list-group-item">
+                    @using (Ajax.BeginForm("AddStudentAdminRight", null, null,
+                        new AjaxOptions
+                        {
+                            HttpMethod = "Post",
+                            InsertionMode = InsertionMode.Replace,
+                            UpdateTargetId = "tabStudentAdmin"
+                        },
+                        new { @class = "row row-cols-lg-auto g-3 align-items-center", role = "form" }))
+                    {
+                        @Html.HiddenFor(m => m.Id)
+                        <div class="col-12">
+                            <div class="form-floating mb-3">
+                                <input type="text" name="studentAdminName" id="studentAdminName" placeholder="Kurzname eingeben" class="form-control" />
+                                <label for="studentAdminName">Kurzname Lehrende:r</label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-outline-primary">Hinzufügen</button>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div id="tabStudentAdmin" class="card-body">
+                @{ ViewBag.AdminRight = "Student"; }
+                @Html.Partial("_MemberRow", Model.Members.Where(x => x.IsStudentAdmin).ToList())
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">
+                    <i class="bi bi-exclamation-diamond"></i> Prüfungen
+                </h4>
+            </div>
+            <div class="list-group">
+                <div class="list-group-item">
+                    @using (Ajax.BeginForm("AddExamAdminRight", null, null,
+                        new AjaxOptions
+                        {
+                            HttpMethod = "Post",
+                            InsertionMode = InsertionMode.Replace,
+                            UpdateTargetId = "tabExamAdmin"
+                        },
+                        new { @class = "row row-cols-lg-auto g-3 align-items-center", role = "form" }))
+                    {
+                        @Html.HiddenFor(m => m.Id)
+                        <div class="col-12">
+                            <div class="form-floating mb-3">
+                                <input type="text" name="examAdminName" id="examAdminName" placeholder="Kurzname eingeben" class="form-control" />
+                                <label for="examAdminName">Kurzname Lehrende:r</label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-outline-primary">Hinzufügen</button>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div id="tabExamAdmin" class="card-body">
+                @{ ViewBag.AdminRight = "Exam"; }
+                @Html.Partial("_MemberRow", Model.Members.Where(x => x.IsExamAdmin).ToList())
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">
+                    <i class="bi bi-boombox"></i> Administratoren
+                </h4>
+            </div>
+            <div class="list-group">
+                <div class="list-group-item">
+                    @using (Ajax.BeginForm("AddOrgAdminRight", null, null,
+                        new AjaxOptions
+                        {
+                            HttpMethod = "Post",
+                            InsertionMode = InsertionMode.Replace,
+                            UpdateTargetId = "tabOrgAdmin"
+                        },
+                        new { @class = "row row-cols-lg-auto g-3 align-items-center", role = "form" }))
+                    {
+                        @Html.HiddenFor(m => m.Id)
+                        <div class="col-12">
+                            <div class="form-floating mb-3">
+                                <input type="text" name="orgAdminName" id="orgAdminName" placeholder="Kurzname eingeben" class="form-control" />
+                                <label for="orgAdminName">Kurzname Lehrende:r</label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-outline-primary">Hinzufügen</button>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div id="tabOrgAdmin" class="card-body">
+                @{ ViewBag.AdminRight = "Org"; }
+                @Html.Partial("_MemberRow", Model.Members.Where(x => x.IsAdmin).ToList())
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+@section scripts
+{
+    <script>
+    $(function () {
+        $('#memberAdminName').autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: '@Url.Action("MemberList2")',
+                    type: 'POST',
+                    //dataType: "json",
+
+                    data: {
+                        token: request.term,
+                        orgId: "@Model.Id"
+                    },
+
+                    success: function (data, success, xhr) {
+                        response($.map(data, function (item) {
+
+                            return {
+                                label: item.shortName,
+                                value: item.shortName
+                            };
+                        }));
+
+                    },
+
+                    error: function (data) { alert(data); },
+                });
+
+            },
+            select: function (event, ui) { }
+        });
+
+        $('#courseAdminName').autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: '@Url.Action("MemberList2")',
+                    type: 'POST',
+                    //dataType: "json",
+
+                    data: {
+                        token: request.term,
+                        orgId: "@Model.Id"
+                    },
+
+                    success: function (data, success, xhr) {
+                        response($.map(data, function (item) {
+
+                            return {
+                                label: item.shortName,
+                                value: item.shortName
+                            };
+                        }));
+
+                    },
+
+                    error: function (data) { alert(data); },
+                });
+
+            },
+            select: function (event, ui) { }
+        });
+
+        $('#curriculumAdminName').autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: '@Url.Action("MemberList2")',
+                    type: 'POST',
+                    //dataType: "json",
+
+                    data: {
+                        token: request.term,
+                        orgId: "@Model.Id"
+                    },
+
+                    success: function (data, success, xhr) {
+                        response($.map(data, function (item) {
+
+                            return {
+                                label: item.shortName,
+                                value: item.shortName
+                            };
+                        }));
+
+                    },
+
+                    error: function (data) { alert(data); },
+                });
+
+            },
+            select: function (event, ui) { }
+        });
+
+        $('#roomAdminName').autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: '@Url.Action("MemberList2")',
+                    type: 'POST',
+                    //dataType: "json",
+
+                    data: {
+                        token: request.term,
+                        orgId: "@Model.Id"
+                    },
+
+                    success: function (data, success, xhr) {
+                        response($.map(data, function (item) {
+
+                            return {
+                                label: item.shortName,
+                                value: item.shortName
+                            };
+                        }));
+
+                    },
+
+                    error: function (data) { alert(data); },
+                });
+
+            },
+            select: function (event, ui) { }
+        });
+
+        $('#eventAdminName').autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: '@Url.Action("MemberList2")',
+                    type: 'POST',
+                    //dataType: "json",
+
+                    data: {
+                        token: request.term,
+                        orgId: "@Model.Id"
+                    },
+
+                    success: function (data, success, xhr) {
+                        response($.map(data, function (item) {
+
+                            return {
+                                label: item.shortName,
+                                value: item.shortName
+                            };
+                        }));
+
+                    },
+
+                    error: function (data) { alert(data); },
+                });
+
+            },
+            select: function (event, ui) { }
+        });
+
+        $('#newsletterAdminName').autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: '@Url.Action("MemberList2")',
+                    type: 'POST',
+                    //dataType: "json",
+
+                    data: {
+                        token: request.term,
+                        orgId: "@Model.Id"
+                    },
+
+                    success: function (data, success, xhr) {
+                        response($.map(data, function (item) {
+
+                            return {
+                                label: item.shortName,
+                                value: item.shortName
+                            };
+                        }));
+
+                    },
+
+                    error: function (data) { alert(data); },
+                });
+
+            },
+            select: function (event, ui) { }
+        });
+
+
+        $('#studentAdminName').autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: '@Url.Action("MemberList2")',
+                    type: 'POST',
+                    //dataType: "json",
+
+                    data: {
+                        token: request.term,
+                        orgId: "@Model.Id"
+                    },
+
+                    success: function (data, success, xhr) {
+                        response($.map(data, function (item) {
+
+                            return {
+                                label: item.shortName,
+                                value: item.shortName
+                            };
+                        }));
+
+                    },
+
+                    error: function (data) { alert(data); },
+                });
+
+            },
+            select: function (event, ui) { }
+        });
+
+        $('#examAdminName').autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: '@Url.Action("MemberList2")',
+                    type: 'POST',
+                    //dataType: "json",
+
+                    data: {
+                        token: request.term,
+                        orgId: "@Model.Id"
+                    },
+
+                    success: function (data, success, xhr) {
+                        response($.map(data, function (item) {
+
+                            return {
+                                label: item.shortName,
+                                value: item.shortName
+                            };
+                        }));
+
+                    },
+
+                    error: function (data) { alert(data); },
+                });
+
+            },
+            select: function (event, ui) { }
+        });
+
+        $('#orgAdminName').autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: '@Url.Action("MemberList2")',
+                    type: 'POST',
+                    //dataType: "json",
+
+                    data: {
+                        token: request.term,
+                        orgId: "@Model.Id"
+                    },
+
+                    success: function (data, success, xhr) {
+                        response($.map(data, function (item) {
+
+                            return {
+                                label: item.shortName,
+                                value: item.shortName
+                            };
+                        }));
+
+                    },
+
+                    error: function (data) { alert(data); },
+                });
+
+            },
+            select: function (event, ui) { }
+        });
+
+
+
+    });
+    </script>
+}
+
