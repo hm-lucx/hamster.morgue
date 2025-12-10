@@ -34,10 +34,6 @@ namespace MyStik.TimeTable.Web
             app.MapSignalR();
             ConfigureAuth(app);
             ConfigureOAuth(app);
-            // ConfigureAuth0(app);
-            // ConfigureSSO(app);
-            ConfigureOIDC(app);
-
 
             HttpConfiguration = new HttpConfiguration();
 
@@ -64,6 +60,7 @@ namespace MyStik.TimeTable.Web
 
             // ob es das noch wirklich braucht?
             // JA, sonst geht der attach nicht, das Hangfire macht Probleme
+            /*
             var db = new LogDbContext();
             if (!db.Log.Any())
             {
@@ -78,6 +75,7 @@ namespace MyStik.TimeTable.Web
                 db.Log.Add(log);
                 db.SaveChanges();
             }
+            */
         }
     }
 }
