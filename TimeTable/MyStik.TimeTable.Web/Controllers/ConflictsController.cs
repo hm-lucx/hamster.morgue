@@ -1,6 +1,5 @@
 ﻿using MyStik.TimeTable.Data;
 using MyStik.TimeTable.DataServices;
-using MyStik.TimeTable.Web.Areas.HelpPage;
 using MyStik.TimeTable.Web.Models;
 using MyStik.TimeTable.Web.Services;
 using System;
